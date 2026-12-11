@@ -1,579 +1,783 @@
-// ===== PORTFOLIO JAVASCRIPT FUNCTIONALITY =====
+(function () {
+  "use strict";
 
-// Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
-    initializePortfolio();
-});
+  var root = document.documentElement;
+  var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var canAnimate =
+    typeof window.anime !== "undefined" && !prefersReduced.matches;
 
-// Main initialization function
-function initializePortfolio() {
-    initializeLucideIcons();
-    initializeThemeToggle();
-    initializeMobileMenu();
-    initializeScrollspy();
-    initializeSmoothScroll();
-    initializeScrollAnimations();
-    initializeSkillBars();
-    initializeContactForm();
-    initializeNavbarScroll();
-    initializeParallaxEffects();
-}
-
-// ===== LUCIDE ICONS INITIALIZATION =====
-function initializeLucideIcons() {
-    // Initialize Lucide icons
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
-}
-
-// ===== THEME TOGGLE FUNCTIONALITY =====
-function initializeThemeToggle() {
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = themeToggle.querySelector('.theme-icon');
-    
-    // Check for saved theme preference or default to 'light'
-    const currentTheme = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    updateThemeIcon(currentTheme, themeIcon);
-    
-    themeToggle.addEventListener('click', function() {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        
-        // Add transition class for smooth theme change
-        document.body.style.transition = 'all 0.3s ease';
-        
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme, themeIcon);
-        
-        // Remove transition class after animation
-        setTimeout(() => {
-            document.body.style.transition = '';
-        }, 300);
-    });
-}
-
-function updateThemeIcon(theme, iconElement) {
-    if (theme === 'dark') {
-        iconElement.setAttribute('data-lucide', 'moon');
-    } else {
-        iconElement.setAttribute('data-lucide', 'sun');
-    }
-    
-    // Re-initialize icons after changing
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
-}
-
-// ===== MOBILE MENU FUNCTIONALITY =====
-
-function initializeMobileMenu() {
-    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const navMenu = document.getElementById('nav-menu');
-    const menuIcon = mobileMenuToggle.querySelector('.menu-icon');
-    const navbar = document.querySelector('.navbar');
-
-    // Store the original icon name to toggle between
-    const originalIcon = menuIcon.getAttribute('data-lucide') || 'menu';
-    const closeIcon = 'x';
-
-    // Function to update menu and icon state
-    function updateMenuState(isActive) {
-        if (isActive) {
-            navMenu.classList.add('active');
-            menuIcon.removeAttribute("data-lucide", originalIcon)
-            menuIcon.setAttribute('data-lucide', closeIcon);
-        } else {
-            navMenu.classList.remove('active');
-            menuIcon.removeAttribute("data-lucide", closeIcon)
-            menuIcon.setAttribute('data-lucide', originalIcon);
-        }
-        
-        // Always remove and recreate the icon to ensure proper rendering
-        if (typeof lucide !== 'undefined') {
-            // First remove any existing icon
-            const iconElement = menuIcon.querySelector('svg');
-            if (iconElement) {
-                iconElement.remove();
-            }
-            // Then create new icon
-            lucide.createIcons();
-        }
-    }
-
-    // Toggle menu on button click
-    mobileMenuToggle.addEventListener('click', function(e) {
-        e.stopPropagation();
-        const isActive = !navMenu.classList.contains('active');
-        updateMenuState(isActive);
-    });
-
-    // Close menu when clicking on nav links
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            updateMenuState(false);
-        });
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', function(event) {
-        const isClickInside = navbar && navbar.contains(event.target);
-        if (!isClickInside && navMenu.classList.contains('active')) {
-            updateMenuState(false);
-        }
-    });
-
-    // Prevent clicks inside the menu from closing it
-    navMenu.addEventListener('click', function(e) {
-        e.stopPropagation();
-    });
-
-    // Initialize with the correct icon
-    updateMenuState(false);
-}
-
-// ===== SCROLLSPY FUNCTIONALITY =====
-function initializeScrollspy() {
-    const sections = document.querySelectorAll('.section');
-    const navLinks = document.querySelectorAll('.nav-link');
-    
-    const observerOptions = {
-        threshold: 0.3,
-        rootMargin: '-80px 0px -80px 0px'
-    };
-    
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const sectionId = entry.target.id;
-                
-                // Remove active class from all nav links
-                navLinks.forEach(link => link.classList.remove('active'));
-                
-                // Add active class to corresponding nav link
-                const activeLink = document.querySelector(`[data-section="${sectionId}"]`);
-                if (activeLink) {
-                    activeLink.classList.add('active');
-                }
-            }
-        });
-    }, observerOptions);
-    
-    sections.forEach(section => {
-        observer.observe(section);
-    });
-}
-
-// ===== SMOOTH SCROLL FUNCTIONALITY =====
-function initializeSmoothScroll() {
-    const navLinks = document.querySelectorAll('.nav-link');
-    
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href').substring(1);
-            const targetSection = document.getElementById(targetId);
-            
-            if (targetSection) {
-                const offsetTop = targetSection.offsetTop - 80;
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-}
-
-// Helper function for scrolling to sections
-function scrollToSection(sectionId) {
-    const targetSection = document.getElementById(sectionId);
-    if (targetSection) {
-        const offsetTop = targetSection.offsetTop - 80;
-        window.scrollTo({
-            top: offsetTop,
-            behavior: 'smooth'
-        });
-    }
-}
-
-// ===== SCROLL ANIMATIONS =====
-function initializeScrollAnimations() {
-    const animatedElements = document.querySelectorAll('.expertise-item, .project-card, .skill-category, .about-card');
-    
-    // Add animation classes
-    animatedElements.forEach(element => {
-        element.classList.add('animate-on-scroll');
-    });
-    
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, observerOptions);
-    
-    animatedElements.forEach(element => {
-        observer.observe(element);
-    });
-}
-
-// ===== SKILL BARS ANIMATION =====
-function initializeSkillBars() {
-    const skillBars = document.querySelectorAll('.skill-progress');
-    
-    const observerOptions = {
-        threshold: 0.5
-    };
-    
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const progressBar = entry.target;
-                const progress = progressBar.getAttribute('data-progress');
-                
-                // Animate progress bar
-                setTimeout(() => {
-                    progressBar.style.width = progress + '%';
-                }, 200);
-                
-                // Stop observing this element
-                observer.unobserve(progressBar);
-            }
-        });
-    }, observerOptions);
-    
-    skillBars.forEach(bar => {
-        observer.observe(bar);
-    });
-}
-
-// ===== NAVBAR SCROLL EFFECT =====
-function initializeNavbarScroll() {
-    const navbar = document.getElementById('navbar');
-    let lastScrollTop = 0;
-    
-    window.addEventListener('scroll', function() {
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        
-        // Add/remove scrolled class for styling
-        if (scrollTop > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-        
-        // Hide/show navbar on scroll
-        if (scrollTop > lastScrollTop && scrollTop > 100) {
-            // Scrolling down
-            navbar.style.transform = 'translateY(-100%)';
-        } else {
-            // Scrolling up
-            navbar.style.transform = 'translateY(0)';
-        }
-        
-        lastScrollTop = scrollTop;
-    });
-}
-
-// ===== PARALLAX EFFECTS =====
-function initializeParallaxEffects() {
-    const imageDecoration = document.querySelector('.image-decoration');
-    
-    if (imageDecoration) {
-        window.addEventListener('scroll', function() {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
-            imageDecoration.style.transform = `translate3d(0, ${rate}px, 0)`;
-        });
-    }
-}
-
-// ===== CONTACT FORM HANDLING =====
-function initializeContactForm() {
-    const contactForm = document.getElementById('contact-form');
-    
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            handleContactFormSubmission(this);
-        });
-    }
-}
-
-async function handleContactFormSubmission(form) {
-    const formData = new FormData(form);
-    const name = formData.get('name');
-    const email = formData.get('email');
-    const subject = formData.get('subject');
-    const message = formData.get('message');
-
-    // Validate form
-    if (!name || !email || !subject || !message) {
-        showNotification('Please fill in all fields.', 'error');
-        return;
-    }
-
-    if (!isValidEmail(email)) {
-        showNotification('Please enter a valid email address.', 'error');
-        return;
-    }
-
-    // Show loading state
-    const submitButton = form.querySelector('.form-submit');
-    const originalText = submitButton.innerHTML;
-    submitButton.innerHTML = '<i data-lucide="loader-2"></i> Sending...';
-    submitButton.disabled = true;
-
-    // Re-initialize icons
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
-
+  function $(selector, scope) {
+    return (scope || document).querySelector(selector);
+  }
+  function $all(selector, scope) {
+    return Array.prototype.slice.call(
+      (scope || document).querySelectorAll(selector),
+    );
+  }
+  function storeSet(key, value) {
     try {
-        // Configure FormSubmit.co properly
-        const response = await fetch("https://formsubmit.co/adewoyeayomide1@gmail.com", {
-            method: "POST",
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-                name: name,
-                email: email,
-                subject: subject,
-                message: message,
-                _subject: `Portfolio Contact: ${subject}`,
-                _captcha: "false"
-            })
-        });
+      window.localStorage.setItem(key, value);
+    } catch (e) {}
+  }
 
-        if (response.ok) {
-            showNotification('Thank you for your message! Your message has been sent successfully.', 'success');
-            form.reset();
-        } else {
-            throw new Error('Failed to send message');
-        }
-    } catch (error) {
-        console.error('Contact form error:', error);
-        showNotification('Failed to send message. Please try again later.', 'error');
-    } finally {
-        // Reset button state
-        submitButton.innerHTML = originalText;
-        submitButton.disabled = false;
-
-        // Re-initialize icons
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
+  function copyText(text, done) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+      if (done) done();
     }
-}
-
-
-// ===== RESUME DOWNLOAD FUNCTIONALITY =====
-function downloadResume() {
-  const a = document.createElement('a');
-  a.href = './resume/triple.pdf';
-  a.download = 'Adewoye_Ayomide_Matthew_Resume.pdf';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-
-  showNotification('Resume downloaded successfully!', 'success');
-}
-
-// ===== UTILITY FUNCTIONS =====
-function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
-
-function showNotification(message, type = 'info') {
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.innerHTML = `
-        <div class="notification-content">
-            <i data-lucide="${getNotificationIcon(type)}"></i>
-            <span>${message}</span>
-        </div>
-    `;
-    
-    // Add styles
-    notification.style.cssText = `
-        position: fixed;
-        top: 100px;
-        right: 20px;
-        background: var(--bg-primary);
-        color: var(--text-primary);
-        padding: 16px 20px;
-        border-radius: 8px;
-        box-shadow: var(--shadow-heavy);
-        border: 1px solid var(--border-color);
-        z-index: 1001;
-        transform: translateX(400px);
-        transition: transform 0.3s ease;
-        max-width: 300px;
-    `;
-    
-    // Add type-specific styles
-    if (type === 'success') {
-        notification.style.borderLeft = '4px solid #10b981';
-    } else if (type === 'error') {
-        notification.style.borderLeft = '4px solid #ef4444';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        if (done) done();
+      }, fallback);
     } else {
-        notification.style.borderLeft = '4px solid #6366f1';
+      fallback();
     }
-    
-    // Add to DOM
-    document.body.appendChild(notification);
-    
-    // Initialize icons
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
-    
-    // Animate in
-    setTimeout(() => {
-        notification.style.transform = 'translateX(0)';
-    }, 100);
-    
-    // Remove after delay
-    setTimeout(() => {
-        notification.style.transform = 'translateX(400px)';
-        setTimeout(() => {
-            if (notification.parentNode) {
-                notification.parentNode.removeChild(notification);
-            }
-        }, 300);
-    }, 4000);
-}
+  }
 
-function getNotificationIcon(type) {
-    switch (type) {
-        case 'success': return 'check-circle';
-        case 'error': return 'x-circle';
-        case 'warning': return 'alert-triangle';
-        default: return 'info';
-    }
-}
+  var themeToggle = $("#theme-toggle");
+  var themeMeta = $("#theme-color-meta");
+  function syncThemeToggle() {
+    var dark = root.dataset.theme === "dark";
+    if (!themeToggle) return;
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    themeToggle.setAttribute(
+      "aria-label",
+      dark ? "Switch to light mode" : "Switch to dark mode",
+    );
+    var sun = $(".theme-icon-sun", themeToggle);
+    var moon = $(".theme-icon-moon", themeToggle);
+    if (sun) sun.hidden = dark;
+    if (moon) moon.hidden = !dark;
+    if (themeMeta)
+      themeMeta.setAttribute("content", dark ? "#0a0a0a" : "#ffffff");
+  }
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      storeSet("theme", next);
+      syncThemeToggle();
+    });
+  }
+  syncThemeToggle();
 
-// ===== KEYBOARD NAVIGATION =====
-document.addEventListener('keydown', function(e) {
-    // ESC key closes mobile menu
-    if (e.key === 'Escape') {
-        const navMenu = document.getElementById('nav-menu');
-        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-        const menuIcon = mobileMenuToggle.querySelector('.menu-icon');
-        
-        if (navMenu.classList.contains('active')) {
-            navMenu.classList.remove('active');
-            menuIcon.setAttribute('data-lucide', 'menu');
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
-        }
-    }
-});
+  var menuButtons = $all("[data-menu-btn]");
+  function closeMenus(exceptBtn) {
+    menuButtons.forEach(function (btn) {
+      if (btn === exceptBtn) return;
+      var menu = document.getElementById(btn.getAttribute("aria-controls"));
+      btn.setAttribute("aria-expanded", "false");
+      if (menu) menu.hidden = true;
+    });
+  }
+  menuButtons.forEach(function (btn) {
+    var menu = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!menu) return;
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      closeMenus(btn);
+      btn.setAttribute("aria-expanded", String(!open));
+      menu.hidden = open;
+    });
+    menu.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        btn.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+      }
+    });
+    menu.addEventListener("keydown", function (event) {
+      var items = $all('[role="menuitem"]', menu);
+      var index = items.indexOf(document.activeElement);
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        var next =
+          event.key === "ArrowDown"
+            ? items[(index + 1) % items.length]
+            : items[(index - 1 + items.length) % items.length];
+        if (next) next.focus();
+      } else if (event.key === "Escape") {
+        btn.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+        btn.focus();
+      }
+    });
+  });
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".has-menu")) closeMenus(null);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeMenus(null);
+  });
 
-// ===== PERFORMANCE OPTIMIZATION =====
-// Throttle scroll events for better performance
-function throttle(func, limit) {
-    let inThrottle;
-    return function() {
-        const args = arguments;
-        const context = this;
-        if (!inThrottle) {
-            func.apply(context, args);
-            inThrottle = true;
-            setTimeout(() => inThrottle = false, limit);
-        }
-    }
-}
-
-// Optimize scroll events
-window.addEventListener('scroll', throttle(function() {
-    // This runs at most once every 16ms (60fps)
-}, 16));
-
-// ===== ACCESSIBILITY IMPROVEMENTS =====
-// Skip to main content functionality
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Tab' && !e.shiftKey && document.activeElement === document.body) {
-        const skipLink = document.createElement('a');
-        skipLink.href = '#home';
-        skipLink.textContent = 'Skip to main content';
-        skipLink.className = 'skip-link';
-        skipLink.style.cssText = `
-            position: absolute;
-            top: -40px;
-            left: 6px;
-            background: var(--accent-primary);
-            color: var(--bg-primary);
-            padding: 8px;
-            text-decoration: none;
-            border-radius: 4px;
-            z-index: 1002;
-        `;
-        
-        skipLink.addEventListener('focus', function() {
-            this.style.top = '6px';
+  var navLinks = $all("a[data-section]");
+  function setCurrentSection(id) {
+    navLinks.forEach(function (link) {
+      if (link.dataset.section === id)
+        link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  if ("IntersectionObserver" in window && navLinks.length) {
+    var spy = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setCurrentSection(entry.target.id);
         });
-        
-        skipLink.addEventListener('blur', function() {
-            this.style.top = '-40px';
+      },
+      { rootMargin: "-35% 0px -60% 0px", threshold: 0 },
+    );
+    $all("main > section[id]").forEach(function (section) {
+      spy.observe(section);
+    });
+  }
+
+  var copyStatus = $("#copy-status");
+  $all("[data-copy-section]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.dataset.copySection;
+      var url = window.location.href.split("#")[0] + "#" + id;
+      var linkIcon = $(".link-ic-link", btn);
+      var checkIcon = $(".link-ic-check", btn);
+      copyText(url, function () {
+        if (copyStatus)
+          copyStatus.textContent = "Link to the " + id + " section copied.";
+        if (linkIcon) linkIcon.hidden = true;
+        if (checkIcon) checkIcon.hidden = false;
+        window.setTimeout(function () {
+          if (linkIcon) linkIcon.hidden = false;
+          if (checkIcon) checkIcon.hidden = true;
+        }, 1500);
+      });
+    });
+  });
+
+  var tabs = $all(".tab[data-filter]");
+  var projectItems = $all(".project-item");
+  var projectPanel = $("#project-panel");
+  function activateTab(tab, focusIt) {
+    tabs.forEach(function (t) {
+      var selected = t === tab;
+      t.setAttribute("aria-selected", String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
+    if (projectPanel) projectPanel.setAttribute("aria-labelledby", tab.id);
+    var filter = tab.dataset.filter;
+    var visible = [];
+    projectItems.forEach(function (item) {
+      var tools = (item.dataset.tools || "").split(" ");
+      var show = filter === "all" || tools.indexOf(filter) > -1;
+      item.hidden = !show;
+      if (show) visible.push(item);
+    });
+    if (canAnimate && visible.length) {
+      window.anime({
+        targets: visible,
+        opacity: [0, 1],
+        translateY: [6, 0],
+        duration: 280,
+        easing: "easeOutExpo",
+        delay: window.anime.stagger(35),
+      });
+    }
+    if (focusIt) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      activateTab(tab, false);
+    });
+    tab.addEventListener("keydown", function (event) {
+      var next = null;
+      if (event.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      else if (event.key === "ArrowLeft")
+        next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (event.key === "Home") next = tabs[0];
+      else if (event.key === "End") next = tabs[tabs.length - 1];
+      if (next) {
+        event.preventDefault();
+        activateTab(next, true);
+      }
+    });
+  });
+
+  if (canAnimate) {
+    window.anime({
+      targets: ".site-header",
+      opacity: [0, 1],
+      translateY: [-12, 0],
+      filter: ["blur(4px)", "blur(0px)"],
+      duration: 550,
+      easing: "easeOutExpo",
+    });
+    var heroTl = window.anime.timeline({ easing: "easeOutExpo" });
+    heroTl.add(
+      {
+        targets: ".avatar-frame",
+        opacity: [0, 1],
+        scale: [0.85, 1],
+        duration: 500,
+      },
+      60,
+    );
+    heroTl.add(
+      {
+        targets: ".name-part",
+        opacity: [0, 1],
+        translateY: [14, 0],
+        duration: 550,
+        delay: window.anime.stagger(90),
+      },
+      120,
+    );
+    heroTl.add(
+      {
+        targets: ".hero-role",
+        opacity: [0, 1],
+        duration: 450,
+      },
+      300,
+    );
+    heroTl.add(
+      {
+        targets: ".prose p",
+        opacity: [0, 1],
+        translateY: [10, 0],
+        duration: 550,
+        delay: window.anime.stagger(90),
+      },
+      350,
+    );
+
+    var enterEls = $all(".section[data-enter]:not(.about)");
+    if ("IntersectionObserver" in window && enterEls.length) {
+      enterEls.forEach(function (el) {
+        window.anime.set(el, {
+          opacity: 0,
+          translateY: 12,
+          filter: "blur(6px)",
         });
-        
-        document.body.appendChild(skipLink);
-        skipLink.focus();
+      });
+      var enterObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            enterObserver.unobserve(entry.target);
+            window.anime({
+              targets: entry.target,
+              opacity: [0, 1],
+              translateY: [12, 0],
+              filter: ["blur(6px)", "blur(0px)"],
+              duration: 600,
+              easing: "easeOutExpo",
+            });
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -8% 0px" },
+      );
+      enterEls.forEach(function (el) {
+        enterObserver.observe(el);
+      });
     }
-});
+  }
 
-// ===== ERROR HANDLING =====
-window.addEventListener('error', function(e) {
-    console.error('Portfolio Error:', e.error);
-    // Could implement error reporting here
-});
+  var scrollLockCount = 0;
+  var savedScrollY = 0;
+  function lockScroll() {
+    if (scrollLockCount === 0) {
+      savedScrollY = window.scrollY;
+      document.body.style.position = "fixed";
+      document.body.style.top = "-" + savedScrollY + "px";
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+    }
+    scrollLockCount++;
+    root.classList.add("modal-open");
+  }
+  function unlockScroll() {
+    scrollLockCount = Math.max(0, scrollLockCount - 1);
+    if (scrollLockCount > 0) return;
+    root.classList.remove("modal-open");
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, savedScrollY);
+    window.requestAnimationFrame(function () {
+      root.style.scrollBehavior = "";
+    });
+  }
+  function animateDialog(dialog) {
+    if (!canAnimate) return;
+    window.anime({
+      targets: dialog,
+      opacity: [0, 1],
+      scale: [0.97, 1],
+      duration: 200,
+      easing: "easeOutExpo",
+    });
+  }
+  $all("dialog").forEach(function (dialog) {
+    dialog.addEventListener("close", unlockScroll);
+    $all("[data-dialog-close]", dialog).forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (dialog.open) dialog.close();
+      });
+    });
+    dialog.addEventListener("click", function (event) {
+      var rect = dialog.getBoundingClientRect();
+      var inside =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+      if (!inside && dialog.open) dialog.close();
+    });
+  });
 
-// ===== RESIZE HANDLER =====
-window.addEventListener('resize', throttle(function() {
-    // Handle any resize-specific logic
-    const navMenu = document.getElementById('nav-menu');
-    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const menuIcon = mobileMenuToggle.querySelector('.menu-icon');
-    
-    // Close mobile menu on resize to desktop
-    if (window.innerWidth > 768 && navMenu.classList.contains('active')) {
-        navMenu.classList.remove('active');
-        menuIcon.setAttribute('data-lucide', 'menu');
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
+  var PROJECTS = {
+    inflation: {
+      title: "What drives inflation in Nigeria? A 16-year analysis in Excel",
+      tool: "Excel · 10-Day Data Analysis Challenge, March 2026",
+      alt: "Excel dashboard from the Nigeria inflation analysis",
+      images: [
+        {
+          src: "assets/img/projects/inflation-in-nigeria/image-one.webp",
+          thumb: "assets/img/projects/inflation-in-nigeria/image-one.webp",
+        },
+      ],
+      x: null,
+      linkedin: "https://lnkd.in/p/eathvTh4",
+      github: null,
+      body: [
+        "<strong>The question:</strong> Nigeria is one of the world's top oil producers, so why do oil prices show almost no relationship with domestic inflation? I wanted to see what does move inflation.",
+        "<strong>The data:</strong> 198 monthly observations from January 2008 to June 2024, from a public Kaggle dataset. It includes the inflation rate, crude oil price, oil production and six sectoral CPI indices (food, health, transport, energy, education and others).",
+        "<strong>Approach:</strong> I cleaned the data in Excel, then ran correlation analysis across all the indicators, a simple regression of inflation on food CPI, and a comparison of average inflation across economic periods. I presented the results in an Excel dashboard and a short deck.",
+        "<strong>What I found:</strong> Food CPI has the strongest link to inflation (correlation 0.84), ahead of health and transport (both 0.82), and energy and education (both 0.80). Crude oil price sits at -0.099, effectively no relationship.",
+        "A regression on food CPI (Inflation = 0.023 × CPI Food + 7.717) gives an R² of 0.7079, so food prices explain about 71% of the variation in inflation (p < 0.001).",
+        "Average inflation climbed with each period: 10.82% before 2016, 13.93% during the recession, 16.32% during COVID, and 27.27% from 2023 to 2024.",
+        "Average inflation before the June 2023 naira devaluation was 13.05%. After it, 29.81%. Inflation peaked at 34.19% in 2024.",
+        "<strong>Limits:</strong> Food CPI is a component of headline inflation, so a high R² is partly built in. The 2023 comparison doesn't separate the devaluation from other changes at the time, such as fuel subsidy removal. The dataset has no exchange rate series, so the link from the naira to import costs to food prices is a reasoned explanation, not something I tested.",
+        "<strong>What I learned:</strong> I expected oil prices to drive inflation, and the data disagreed. Good analysis means letting the data change your mind.",
+      ],
+    },
+    road: {
+      title:
+        "Road Traffic Crashes in Ekiti State: an interactive Power BI dashboard",
+      tool: "Power BI · Final-year dissertation",
+      alt: "Power BI dashboard screenshot: Road Traffic Crashes in Ekiti State",
+      images: [
+        {
+          src: "assets/img/projects/road-crashes/image-one.webp",
+          thumb: "assets/img/projects/road-crashes/image-one-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/road-crashes/image-two.webp",
+          thumb: "assets/img/projects/road-crashes/image-two-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/road-crashes/image-three.webp",
+          thumb: "assets/img/projects/road-crashes/image-three-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/road-crashes/image-four.webp",
+          thumb: "assets/img/projects/road-crashes/image-four-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/road-crashes/image-five.webp",
+          thumb: "assets/img/projects/road-crashes/image-five-thumb.webp",
+        },
+      ],
+      x: null,
+      linkedin: "https://lnkd.in/p/egqFtmrn",
+      github: null,
+      body: [
+        "<strong>Background:</strong> My final year dissertation analyzed 95 months of Federal Road Safety Corps (FRSC) crash records from Ekiti State, using Excel, MySQL and R. I built an ARIMA(0,1,1) model to forecast crash numbers. The output was a written report, which is hard for most people to explore. I wanted to see what the same data would look like if someone could click through it.",
+        "<strong>What I built:</strong> I rebuilt the analysis as an interactive Power BI dashboard. It has KPI cards for total crashes, deaths, injuries and average monthly crashes, with Year and Season slicers that filter every view at once. A year-by-month matrix shows patterns across the whole period, and a severity mix chart and a rainy vs dry season comparison sit alongside the trend. I also brought the 12-month ARIMA forecast from my dissertation into the dashboard, next to the historical trend, so the model's projections can be read against what actually happened.",
+        "<strong>What the data showed:</strong> 2021 was the worst year by a wide margin, with 139 crashes and 48 deaths, more than double most other years.",
+        "Rainy months averaged slightly more crashes than dry months (7.56 vs 7.32 per month), but dry months were a little deadlier per crash.",
+        "January 2019 recorded 15 deaths from only 5 crashes. A single month like that can distort an average, so I checked results with and without it before drawing conclusions.",
+        "<strong>What I learned:</strong> Being able to filter live changed how I read the data. December 2019 had 15 crashes, roughly double that year's monthly average of 7.4, but only 4 deaths. High crash volume and high severity don't always go together, and an average can hide that if you're not careful, since one extreme month can tell a very different story from the typical one.",
+      ],
+    },
+    financial: {
+      title:
+        "Financial Inclusion Dashboard: EFInA Access to Financial Services (A2F) 2026 Survey",
+      tool: "Power BI · Data Analytics Intern, Octave Analytics, November 2026",
+      alt: "Power BI dashboard screenshot: Financial Inclusion Dashboard",
+      images: [
+        {
+          src: "assets/img/projects/financial-inclusion/image-one.webp",
+          thumb: "assets/img/projects/financial-inclusion/image-one-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/financial-inclusion/image-two.webp",
+          thumb: "assets/img/projects/financial-inclusion/image-two-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/financial-inclusion/image-three.webp",
+          thumb:
+            "assets/img/projects/financial-inclusion/image-three-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/financial-inclusion/image-four.webp",
+          thumb:
+            "assets/img/projects/financial-inclusion/image-four-thumb.webp",
+        },
+      ],
+      x: null,
+      linkedin: null,
+      github: "https://github.com/adewoyeayomide1-oss/efina-a2f-2026-dashboard",
+      body: [
+        "<strong>The problem:</strong> EFInA's A2F survey is the main national source on how Nigerians use financial services, but the raw file is large and hard for non-technical people to explore. The goal was a dashboard that lets someone filter by region, state, sector, age group and gender and see how financial access changes.",
+        "<strong>The data:</strong> The 2026 survey covers 24,916 adults, weighted to represent about 119 million Nigerian adults. Source: Enhancing Financial Inclusion & Advancement (EFInA), The Access to Financial Services in Nigeria Survey, accessed at www.a2f.ng.",
+        "<strong>What I built:</strong> A six-page Power BI dashboard covering overview, geography, demographics, income and household, financial inclusion, and financial health, with synced slicers and insight text that updates as filters change. Underneath it is a star-schema model built in Power Query: four fact tables (up to 550,000 rows), six dimension tables and a bridge table for multi-answer questions. I wrote about 30 DAX measures for weighted percentages, weighted averages and distinct-respondent counts.",
+        "Every figure is weighted, so it describes the adult population, not just the people surveyed. For example, 50.6% of respondents use a banking product, but the weighted figure is 55.9%.",
+        "<strong>Data quality work:</strong> I audited a workbook I inherited and fixed three problems: a missing link between respondents and geography, 450 misrecorded genders (eight spellings across four languages mapped to a standard set), and a household table covering only 17,042 home owners instead of all 24,916 adults. I reconciled dashboard totals against the source SPSS file and the survey's official access categories (56.9% banked, 16.0% other formal, 5.9% informal only, 21.3% excluded). For privacy, I removed 31 identifying columns and 60 interviews without consent before modelling.",
+        "I also noticed the supplied rural/urban labels looked wrong (Lagos appeared as 100% rural). I footnoted the issue on the dashboard and didn't present it as a finding.",
+        "<strong>A deeper question:</strong> Women are less likely to have a bank account than men, but is that because of gender itself or because of age, education and location? A weighted logistic regression with standard errors clustered by enumeration area showed the gap shrinking from 12.7 to about 3.4 percentage points once I controlled for age, area, education, literacy, livelihood, income and zone. Most of the gap is explained by other factors, though a smaller one remains.",
+        "<strong>What I learned:</strong> The hardest part was trusting the data enough to publish it. Checking totals, finding the errors and being honest about what I couldn't fix mattered more than any chart.",
+      ],
+    },
+    sales: {
+      title: "Sales performance dashboard with forecast: Excel",
+      tool: "Excel · Kaggle sales dataset",
+      alt: "Excel sales dashboard with forecast",
+      images: [
+        {
+          src: "assets/img/projects/sales-performance/image-one.webp",
+          thumb: "assets/img/projects/sales-performance/image-one.webp",
+        },
+      ],
+      x: null,
+      linkedin: null,
+      github: null,
+      body: [
+        "<strong>The question:</strong> Where do sales come from, when do they peak, and what should the business expect next? I built a dashboard to answer this from three years of order data.",
+        "<strong>The data:</strong> A public Kaggle sales dataset. It covers orders from January 2003 to mid-2005 across product lines, order statuses and dates.",
+        "<strong>What I built:</strong> An interactive Excel dashboard with KPI cards for total sales and sales by year, a donut chart of order status, a chart of sales by product line, quarterly sales by year, and a monthly sales trend with a forecast and confidence bounds. Slicers for product line and year, plus a date timeline, let a user filter everything at once.",
+        "<strong>What the data showed:</strong> Total sales were about $10.0M: $3.5M in 2003, $4.7M in 2004 and $1.8M in the first half of 2005.",
+        "Classic Cars were the biggest product line by a clear margin, followed by Vintage Cars. Trains were the smallest. Almost all orders were shipped.",
+        "Sales spiked sharply every November, reaching about $1M a month in both 2003 and 2004. The forecast projects another November peak in 2005, with a confidence range around it.",
+        "<strong>Limits:</strong> The 2005 figures cover only part of the year, so they can't be compared directly with 2003 and 2004. A forecast from two full seasons of history has wide uncertainty, which is what the confidence bounds show.",
+        "<strong>What I learned:</strong> Building this showed me how much a single pattern can dominate a dataset. The November peaks were so large that they shaped both the yearly totals and the forecast, so I learned to look at the monthly trend before trusting any summary number. It also taught me how Excel's Forecast Sheet works and how to read a confidence range, which is wide here because there were only two full years of history. And I learned that a dashboard is only useful if someone else can filter it without help, which is why I added the slicers and timeline.",
+      ],
+    },
+    behavior: {
+      title: "Introvert vs extrovert behavior dataset",
+      tool: "MySQL",
+      alt: "Screenshot from the introvert vs extrovert behavior dataset project",
+      images: [
+        {
+          src: "assets/img/project-three-1200.webp",
+          thumb: "assets/img/project-three-1200.webp",
+        },
+      ],
+      x: "https://x.com/AYTECH_/status/1934607670897516908?s=46",
+      linkedin: null,
+      github: null,
+      body: [
+        "Data cleaning of a Kaggle dataset using MySQL. I created a new table to mirror the original, then worked through assessment, cleaning operations, and validation: addressing missing values and duplicates, and documenting the process on X.",
+        "The goal was a reliable dataset ready for analysis, and stronger SQL skills in the process. Data cleaning is vital, though debated for its time cost and risk of bias.",
+      ],
+    },
+  };
+
+  var projectDialog = $("#project-dialog");
+  if (projectDialog) {
+    var pImg = $("#project-dialog-img", projectDialog);
+    var pTitle = $("#project-dialog-title", projectDialog);
+    var pKicker = $("#project-dialog-kicker", projectDialog);
+    var pDesc = $("#project-dialog-desc", projectDialog);
+    var pX = $("#project-dialog-x", projectDialog);
+    var pLinkedIn = $("#project-dialog-linkedin", projectDialog);
+    var pGithub = $("#project-dialog-github", projectDialog);
+    var pThumbs = $("#project-dialog-thumbs", projectDialog);
+    var pCount = $("#project-dialog-count", projectDialog);
+    var currentImages = [];
+    var currentIndex = 0;
+    var currentProjectAlt = "";
+
+    function setDialogImage(index) {
+      if (!currentImages.length) return;
+      currentIndex = (index + currentImages.length) % currentImages.length;
+      var image = currentImages[currentIndex];
+      pImg.src = image.src;
+      pImg.alt =
+        currentImages.length > 1
+          ? currentProjectAlt +
+            " (" +
+            (currentIndex + 1) +
+            " of " +
+            currentImages.length +
+            ")"
+          : currentProjectAlt;
+      if (pCount) {
+        pCount.hidden = currentImages.length < 2;
+        pCount.textContent = currentIndex + 1 + " / " + currentImages.length;
+      }
+      if (pThumbs) {
+        $all(".dialog-thumb", pThumbs).forEach(function (thumb, i) {
+          thumb.setAttribute("aria-current", String(i === currentIndex));
+        });
+      }
+      if (canAnimate) {
+        window.anime({
+          targets: pImg,
+          opacity: [0.4, 1],
+          duration: 220,
+          easing: "easeOutExpo",
+        });
+      }
+    }
+
+    function renderGallery(project) {
+      currentImages = project.images || [];
+      currentProjectAlt = project.alt || "";
+      if (pThumbs) {
+        pThumbs.innerHTML = "";
+        currentImages.forEach(function (image, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "dialog-thumb";
+          btn.setAttribute(
+            "aria-label",
+            "View screenshot " + (i + 1) + " of " + currentImages.length,
+          );
+          btn.setAttribute("aria-current", String(i === 0));
+          var thumbImg = document.createElement("img");
+          thumbImg.src = image.thumb;
+          thumbImg.alt = "";
+          thumbImg.loading = "lazy";
+          thumbImg.decoding = "async";
+          btn.appendChild(thumbImg);
+          btn.addEventListener("click", function () {
+            setDialogImage(i);
+          });
+          pThumbs.appendChild(btn);
+        });
+        pThumbs.hidden = currentImages.length < 2;
+      }
+      setDialogImage(0);
+    }
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+        if (!projectDialog.open || currentImages.length < 2) return;
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          setDialogImage(currentIndex + 1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          setDialogImage(currentIndex - 1);
         }
-    }
-}, 250));
+      },
+      true,
+    );
 
-// ===== PRELOADER (Optional) =====
-window.addEventListener('load', function() {
-    // Remove any loading states
-    document.body.classList.remove('loading');
-    
-    // Initialize any final animations
-    const heroTitle = document.querySelector('.hero-title');
-    if (heroTitle) {
-        heroTitle.style.animation = 'fadeInUp 0.8s ease forwards';
-    }
-});
+    $all("[data-project]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var project = PROJECTS[button.dataset.project];
+        if (!project) return;
+        renderGallery(project);
+        pTitle.textContent = project.title;
+        pKicker.textContent = project.tool + " \u00B7 Case study";
+        pDesc.innerHTML = project.body
+          .map(function (paragraph) {
+            return "<p>" + paragraph + "</p>";
+          })
+          .join("");
+        if (project.x) {
+          pX.href = project.x;
+          pX.hidden = false;
+        } else {
+          pX.hidden = true;
+        }
+        if (project.linkedin) {
+          pLinkedIn.href = project.linkedin;
+          pLinkedIn.hidden = false;
+        } else {
+          pLinkedIn.hidden = true;
+        }
+        if (project.github && pGithub) {
+          pGithub.href = project.github;
+          pGithub.hidden = false;
+        } else if (pGithub) {
+          pGithub.hidden = true;
+        }
+        if (!projectDialog.open) {
+          lockScroll();
+          projectDialog.showModal();
+        }
+        animateDialog(projectDialog);
+        var closeBtn = $("[data-dialog-close]", projectDialog);
+        if (closeBtn) closeBtn.focus();
+      });
+    });
+  }
 
-// ===== EXPORT FUNCTIONS FOR GLOBAL ACCESS =====
-window.scrollToSection = scrollToSection;
-window.downloadResume = downloadResume;
+  var alertDialog = $("#alert-dialog");
+  function showAlert(kind, title, message) {
+    if (!alertDialog) return;
+    $("#alert-dialog-title", alertDialog).textContent = title;
+    $("#alert-dialog-message", alertDialog).textContent = message;
+    var okIcon = $("#alert-icon-success", alertDialog);
+    var errIcon = $("#alert-icon-error", alertDialog);
+    if (okIcon) okIcon.hidden = kind !== "success";
+    if (errIcon) errIcon.hidden = kind === "success";
+    if (alertDialog.open) alertDialog.close();
+    lockScroll();
+    alertDialog.showModal();
+    animateDialog(alertDialog);
+    var doneBtn = $(".alert-body .btn", alertDialog);
+    if (doneBtn) doneBtn.focus();
+  }
+
+  var form = $("#contact-form");
+  var submitBtn = $("#form-submit");
+
+  function setFieldError(input, message) {
+    var errorEl = document.getElementById("err-" + input.id);
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+    if (errorEl) errorEl.textContent = message || "";
+    return !message;
+  }
+
+  if (form) {
+    var fields = {
+      name: $("#name", form),
+      email: $("#email", form),
+      subject: $("#subject", form),
+      message: $("#message", form),
+    };
+    Object.keys(fields).forEach(function (key) {
+      var input = fields[key];
+      if (input) {
+        input.addEventListener("input", function () {
+          if (input.getAttribute("aria-invalid") === "true")
+            setFieldError(input, "");
+        });
+      }
+    });
+
+    form.addEventListener("keydown", function (event) {
+      if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+        event.preventDefault();
+        if (typeof form.requestSubmit === "function") form.requestSubmit();
+      }
+    });
+
+    function validate() {
+      var firstInvalid = null;
+      function check(input, message) {
+        var ok = setFieldError(input, message);
+        if (!ok && !firstInvalid) firstInvalid = input;
+        return ok;
+      }
+      check(
+        fields.name,
+        fields.name.value.trim() ? "" : "Please enter your name.",
+      );
+      var email = fields.email.value.trim();
+      if (!email) check(fields.email, "Please enter your email address.");
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+        check(fields.email, "Please enter a valid email address.");
+      else check(fields.email, "");
+      check(
+        fields.subject,
+        fields.subject.value.trim() ? "" : "Please enter a subject.",
+      );
+      check(
+        fields.message,
+        fields.message.value.trim() ? "" : "Please enter your message.",
+      );
+      return firstInvalid;
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var firstInvalid = validate();
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      var label = $(".submit-label", submitBtn);
+      var spinner = $(".spinner", submitBtn);
+      var originalLabel = label ? label.textContent : "";
+      submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
+      if (label) label.textContent = "Sending\u2026";
+      if (spinner) spinner.hidden = false;
+
+      var controller = new AbortController();
+      var timeout = window.setTimeout(function () {
+        controller.abort();
+      }, 12000);
+
+      fetch("https://formsubmit.co/adewoyeayomide1@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          name: fields.name.value.trim(),
+          email: fields.email.value.trim(),
+          subject: fields.subject.value.trim(),
+          message: fields.message.value.trim(),
+          _subject: "Portfolio Contact: " + fields.subject.value.trim(),
+          _captcha: "false",
+        }),
+      })
+        .then(function (response) {
+          window.clearTimeout(timeout);
+          if (!response.ok)
+            throw new Error("Request failed: " + response.status);
+          form.reset();
+          showAlert(
+            "success",
+            "Message sent",
+            "Thank you for your message. It has been sent successfully. I\u2019ll be in touch soon.",
+          );
+        })
+        .catch(function () {
+          window.clearTimeout(timeout);
+          showAlert(
+            "error",
+            "Message not sent",
+            "Something went wrong while sending. Please try again, or email me directly at adewoyeayomide1@gmail.com.",
+          );
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute("aria-busy");
+          if (label) label.textContent = originalLabel;
+          if (spinner) spinner.hidden = true;
+        });
+    });
+  }
+
+  var now = new Date();
+  var yearEl = $("#year");
+  if (yearEl) yearEl.textContent = String(now.getFullYear());
+  var updatedEl = $("#last-updated");
+  if (updatedEl) {
+    var month = now.toLocaleDateString("en-US", { month: "short" });
+    updatedEl.textContent =
+      "Last updated \u00B7 " + month + " " + now.getFullYear();
+  }
+})();

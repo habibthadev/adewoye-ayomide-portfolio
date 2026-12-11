@@ -1,508 +1,1439 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adewoye Ayomide Matthew - Data Analyst Portfolio</title>
-    <meta name="description" content="Data Analyst specializing in business intelligence, statistical analysis, and data visualization">
-    
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-text">AAM</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          if (window.localStorage.getItem("theme") === "dark") theme = "dark";
+        } catch (e) {
+          /* private mode */
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <title>Adewoye Ayomide Matthew | Data Analyst: Power BI, Excel, SQL</title>
+    <meta
+      name="description"
+      content="Data analyst turning raw data into decision-ready insight with Power BI, Excel, SQL and Python. Inflation, road safety and financial inclusion projects."
+    />
+    <meta name="theme-color" id="theme-color-meta" content="#ffffff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Adewoye Ayomide Matthew | Data Analyst: Power BI, Excel, SQL"
+    />
+    <meta
+      name="twitter:description"
+      content="Data analyst turning raw data into decision-ready insight with Power BI, Excel, SQL and Python. Inflation, road safety and financial inclusion projects."
+    />
+    <meta name="twitter:image" content="assets/og-image.webp" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Adewoye Ayomide Matthew",
+        "jobTitle": "Data Analyst",
+        "description": "Data analyst turning raw data into decision-ready insight with Power BI, Excel, SQL and Python.",
+        "sameAs": [
+          "https://www.linkedin.com/in/ayomide-adewoye-03b736323",
+          "https://x.com/AYTECH_",
+          "https://github.com/adewoyeayomide1-oss"
+        ],
+        "knowsAbout": [
+          "Power BI",
+          "Excel",
+          "SQL",
+          "Python",
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB",
+          "SQLite",
+          "SPSS",
+          "Power Query",
+          "DAX",
+          "R"
+        ]
+      }
+    </script>
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Adewoye Ayomide Matthew | Data Analyst: Power BI, Excel, SQL"
+    />
+    <meta
+      property="og:description"
+      content="Data analyst turning raw data into decision-ready insight with Power BI, Excel, SQL and Python. Inflation, road safety and financial inclusion projects."
+    />
+    <meta property="og:image" content="assets/og-image.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Adewoye Ayomide Matthew, Data Analyst"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="assets/favicon.ico"
+      sizes="16x16 32x32 48x48"
+    />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://code.iconify.design" />
+    <link rel="preconnect" href="https://api.iconify.design" crossorigin />
+    <link
+      rel="preload"
+      href="assets/fonts/Geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/InstrumentSerif-Italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <noscript>
+      <style>
+        .menu {
+          display: block !important;
+          position: static;
+          border: 0;
+          box-shadow: none;
+          padding: 0.25rem 0;
+        }
+        .menu-trigger {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div class="top-blur" aria-hidden="true"></div>
+
+    <header class="site-header view-container" data-enter>
+      <div class="header-left">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li>
+              <a
+                class="nav-link nav-home"
+                href="#home"
+                data-section="home"
+                aria-current="true"
+                >home</a
+              >
+            </li>
+            <li class="has-menu">
+              <button
+                class="nav-link menu-trigger"
+                type="button"
+                data-menu-btn
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="work-menu"
+              >
+                <span>work</span>
+                <iconify-icon
+                  class="menu-chevron"
+                  icon="solar:alt-arrow-down-linear"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                ></iconify-icon>
+              </button>
+              <div class="menu" id="work-menu" role="menu" hidden>
+                <a
+                  class="menu-item"
+                  role="menuitem"
+                  href="#projects"
+                  data-section="projects"
+                  ><iconify-icon
+                    icon="solar:gallery-linear"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  ><span>Projects</span></a
+                >
+                <a
+                  class="menu-item"
+                  role="menuitem"
+                  href="#skills"
+                  data-section="skills"
+                  ><iconify-icon
+                    icon="solar:widget-linear"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  ><span>Skills</span></a
+                >
+                <a
+                  class="menu-item"
+                  role="menuitem"
+                  href="#resume"
+                  data-section="resume"
+                  ><iconify-icon
+                    icon="solar:document-text-linear"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  ><span>Resume</span></a
+                >
+              </div>
+            </li>
+            <li>
+              <a
+                class="nav-link nav-contact"
+                href="#contact"
+                data-section="contact"
+                >contact</a
+              >
+            </li>
+            <li class="has-menu menu-more">
+              <button
+                class="nav-link menu-trigger"
+                type="button"
+                data-menu-btn
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="more-menu"
+              >
+                <span>more</span>
+                <iconify-icon
+                  class="menu-chevron"
+                  icon="solar:alt-arrow-down-linear"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                ></iconify-icon>
+              </button>
+              <div class="menu" id="more-menu" role="menu" hidden>
+                <a
+                  class="menu-item"
+                  role="menuitem"
+                  href="#projects"
+                  data-section="projects"
+                  ><iconify-icon
+                    icon="solar:gallery-linear"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  ><span>Projects</span></a
+                >
+                <a
+                  class="menu-item"
+                  role="menuitem"
+                  href="#skills"
+                  data-section="skills"
+                  ><iconify-icon
+                    icon="solar:widget-linear"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  ><span>Skills</span></a
+                >
+                <a
+                  class="menu-item"
+                  role="menuitem"
+                  href="#resume"
+                  data-section="resume"
+                  ><iconify-icon
+                    icon="solar:document-text-linear"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  ><span>Resume</span></a
+                >
+                <a
+                  class="menu-item"
+                  role="menuitem"
+                  href="#contact"
+                  data-section="contact"
+                  ><iconify-icon
+                    icon="solar:letter-linear"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                  ></iconify-icon
+                  ><span>Contact</span></a
+                >
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <a
+          class="icon-btn"
+          href="mailto:adewoyeayomide1@gmail.com"
+          aria-label="Email Adewoye Ayomide"
+          ><iconify-icon
+            icon="solar:letter-linear"
+            width="16"
+            height="16"
+            aria-hidden="true"
+          ></iconify-icon
+        ></a>
+        <button
+          class="icon-btn"
+          id="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+        >
+          <span class="theme-icon-sun"
+            ><iconify-icon
+              icon="solar:sun-linear"
+              width="16"
+              height="16"
+              aria-hidden="true"
+            ></iconify-icon
+          ></span>
+          <span class="theme-icon-moon" hidden
+            ><iconify-icon
+              icon="solar:moon-linear"
+              width="16"
+              height="16"
+              aria-hidden="true"
+            ></iconify-icon
+          ></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="view-container" id="main">
+      <section class="about" id="home" data-enter aria-labelledby="hero-name">
+        <div class="hero-row">
+          <picture class="avatar-frame">
+            <img
+              class="avatar"
+              src="assets/img/avatar-320.webp"
+              srcset="
+                assets/img/avatar-120.webp 120w,
+                assets/img/avatar-320.webp 320w
+              "
+              sizes="60px"
+              width="60"
+              height="60"
+              alt="Portrait of Adewoye Ayomide Matthew"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div class="hero-text">
+            <h1 class="hero-name" id="hero-name">
+              <span class="name-part">Adewoye</span>
+              <span class="name-part">Ayomide Matthew</span>
+            </h1>
+            <p class="hero-role shimmer">Data Analyst</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>
+            I'm a data analyst who cares deeply about the craft, turning complex
+            datasets into clear, actionable insight. Most of my work happens in
+            <a class="inline-link" href="#projects"
+              ><svg
+                class="bicon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                style="color: #f2c811"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"
+                /></svg
+              ><span>Power BI</span></a
+            >
+            and
+            <a class="inline-link" href="#skills"
+              ><svg
+                class="bicon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                style="color: #217346"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M23 1.5q.41 0 .7.3q.3.29.3.7v19q0 .41-.3.7q-.29.3-.7.3H7q-.41 0-.7-.3q-.3-.29-.3-.7V18H1q-.41 0-.7-.3q-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7q.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87l2.34-3.8H7.46l-1.3 2.4l-.05.08l-.04.09l-.64-1.28l-.66-1.29H2.59l2.27 3.82l-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"
+                /></svg
+              ><span>Excel</span></a
+            >, backed by
+            <span class="inline-tool"
+              ><iconify-icon
+                icon="solar:database-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              ></iconify-icon
+              >SQL</span
+            >,
+            <span class="inline-tool"
+              ><svg
+                class="bicon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 256 255"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <defs>
+                  <linearGradient
+                    id="logosPython0"
+                    x1="12.959%"
+                    x2="79.639%"
+                    y1="12.039%"
+                    y2="78.201%"
+                  >
+                    <stop offset="0%" stop-color="#387EB8" />
+                    <stop offset="100%" stop-color="#366994" />
+                  </linearGradient>
+                  <linearGradient
+                    id="logosPython1"
+                    x1="19.128%"
+                    x2="90.742%"
+                    y1="20.579%"
+                    y2="88.429%"
+                  >
+                    <stop offset="0%" stop-color="#FFE052" />
+                    <stop offset="100%" stop-color="#FFC331" />
+                  </linearGradient>
+                </defs>
+                <path
+                  fill="url(#logosPython0)"
+                  d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072ZM92.802 19.66a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.13Z"
+                />
+                <path
+                  fill="url(#logosPython1)"
+                  d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.897 62.518 33.897Zm34.114-19.586a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.131a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13Z"
+                /></svg
+              >Python</span
+            >
+            and
+            <span class="inline-tool"
+              ><iconify-icon
+                icon="solar:code-square-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              ></iconify-icon
+              >Power Query (M)</span
+            >, and shaped by statistical analysis and business intelligence.
+          </p>
+          <p>
+            With a strong foundation in mathematics and programming, and tools
+            ranging from
+            <span class="inline-tool"
+              ><img
+                src="assets/icons/r.svg"
+                width="256"
+                height="193"
+                alt=""
+              />R</span
+            >
+            and
+            <span class="inline-tool"
+              ><img
+                src="assets/icons/spss.svg"
+                width="128"
+                height="128"
+                alt=""
+              />SPSS</span
+            >
+            to
+            <span class="inline-tool"
+              ><img
+                src="assets/icons/mysql.svg"
+                width="256"
+                height="252"
+                alt=""
+              />MySQL</span
+            >, I've helped organizations across industries optimize operations,
+            identify growth opportunities, and make data-driven strategic
+            decisions through comprehensive analysis and compelling
+            visualizations.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="projects"
+        data-enter
+        aria-labelledby="projects-title"
+      >
+        <div class="section-head group/projects">
+          <div class="section-title-group">
+            <h2 class="serif-title" id="projects-title">projects.</h2>
+            <button
+              class="section-linkbtn"
+              type="button"
+              data-copy-section="projects"
+              aria-label="Copy link to the projects section"
+            >
+              <iconify-icon
+                class="link-ic-link"
+                icon="solar:link-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              ></iconify-icon>
+              <iconify-icon
+                class="link-ic-check"
+                icon="solar:check-circle-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+                hidden
+              ></iconify-icon>
+            </button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Filter projects by tool">
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id="tab-all"
+              aria-selected="true"
+              data-filter="all"
+            >
+              All
+            </button>
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id="tab-excel"
+              aria-selected="false"
+              tabindex="-1"
+              data-filter="excel"
+            >
+              Excel
+            </button>
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id="tab-powerbi"
+              aria-selected="false"
+              tabindex="-1"
+              data-filter="powerbi"
+            >
+              Power BI
+            </button>
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id="tab-mysql"
+              aria-selected="false"
+              tabindex="-1"
+              data-filter="mysql"
+            >
+              MySQL
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="project-list"
+          role="tabpanel"
+          aria-labelledby="tab-all"
+          id="project-panel"
+        >
+          <article class="project-item" data-tools="excel">
+            <div class="item-row">
+              <h3>
+                <button
+                  class="item-title"
+                  type="button"
+                  data-project="inflation"
+                >
+                  What drives inflation in Nigeria? A 16-year analysis in Excel
+                </button>
+              </h3>
+              <div class="item-links">
+                <a
+                  class="link-grow"
+                  href="https://lnkd.in/p/eathvTh4"
+                  target="_blank"
+                  rel="noopener"
+                  ><span>LinkedIn</span
+                  ><iconify-icon
+                    icon="solar:arrow-right-up-linear"
+                    width="12"
+                    height="12"
+                    aria-hidden="true"
+                  ></iconify-icon
+                ></a>
+              </div>
             </div>
-            
-            <ul class="nav-menu" id="nav-menu">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link active" data-section="home">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#about" class="nav-link" data-section="about">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#skills" class="nav-link" data-section="skills">Skills</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#resume" class="nav-link" data-section="resume">Resume</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-                </li>
+            <p class="item-desc">
+              198 months of Nigerian data (2008 to 2024): food prices track
+              inflation (correlation 0.84, R² 0.71) while crude oil barely moves
+              it.
+            </p>
+          </article>
+
+          <article class="project-item" data-tools="powerbi excel mysql">
+            <div class="item-row">
+              <h3>
+                <button class="item-title" type="button" data-project="road">
+                  Road Traffic Crashes in Ekiti State: an interactive Power BI
+                  dashboard
+                </button>
+              </h3>
+              <div class="item-links">
+                <a
+                  class="link-grow"
+                  href="https://lnkd.in/p/egqFtmrn"
+                  target="_blank"
+                  rel="noopener"
+                  ><span>LinkedIn</span
+                  ><iconify-icon
+                    icon="solar:arrow-right-up-linear"
+                    width="12"
+                    height="12"
+                    aria-hidden="true"
+                  ></iconify-icon
+                ></a>
+              </div>
+            </div>
+            <p class="item-desc">
+              FRSC crash records for Ekiti State rebuilt as an interactive Power
+              BI dashboard, with the dissertation ARIMA forecast read against
+              actuals.
+            </p>
+          </article>
+
+          <article class="project-item" data-tools="powerbi">
+            <div class="item-row">
+              <h3>
+                <button
+                  class="item-title"
+                  type="button"
+                  data-project="financial"
+                >
+                  Financial Inclusion Dashboard: EFInA Access to Financial
+                  Services (A2F) 2026 Survey
+                </button>
+              </h3>
+              <div class="item-links">
+                <a
+                  class="link-grow"
+                  href="https://github.com/adewoyeayomide1-oss/efina-a2f-2026-dashboard"
+                  target="_blank"
+                  rel="noopener"
+                  ><span>GitHub</span
+                  ><iconify-icon
+                    icon="solar:arrow-right-up-linear"
+                    width="12"
+                    height="12"
+                    aria-hidden="true"
+                  ></iconify-icon
+                ></a>
+              </div>
+            </div>
+            <p class="item-desc">
+              EFInA's national A2F survey (24,916 adults, weighted to 119
+              million) as a six-page Power BI dashboard on a star-schema model.
+            </p>
+          </article>
+
+          <article class="project-item" data-tools="excel">
+            <div class="item-row">
+              <h3>
+                <button class="item-title" type="button" data-project="sales">
+                  Sales performance dashboard with forecast: Excel
+                </button>
+              </h3>
+            </div>
+            <p class="item-desc">
+              Three years of orders in an interactive Excel dashboard: $10.0M in
+              sales, sharp November peaks, and a forecast with confidence
+              bounds.
+            </p>
+          </article>
+
+          <article class="project-item" data-tools="mysql">
+            <div class="item-row">
+              <h3>
+                <button
+                  class="item-title"
+                  type="button"
+                  data-project="behavior"
+                >
+                  Introvert vs extrovert behavior dataset
+                </button>
+              </h3>
+              <div class="item-links">
+                <a
+                  class="link-grow"
+                  href="https://x.com/AYTECH_/status/1934607670897516908?s=46"
+                  target="_blank"
+                  rel="noopener"
+                  ><span>X</span
+                  ><iconify-icon
+                    icon="solar:arrow-right-up-linear"
+                    width="12"
+                    height="12"
+                    aria-hidden="true"
+                  ></iconify-icon
+                ></a>
+              </div>
+            </div>
+            <p class="item-desc">
+              Cleaning a Kaggle dataset in MySQL: assessment, cleaning, and
+              validation of a mirrored table to produce a reliable dataset ready
+              for analysis.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="skills"
+        data-enter
+        aria-labelledby="skills-title"
+      >
+        <div class="section-head group/skills">
+          <div class="section-title-group">
+            <h2 class="serif-title" id="skills-title">skills.</h2>
+            <button
+              class="section-linkbtn"
+              type="button"
+              data-copy-section="skills"
+              aria-label="Copy link to the skills section"
+            >
+              <iconify-icon
+                class="link-ic-link"
+                icon="solar:link-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              ></iconify-icon>
+              <iconify-icon
+                class="link-ic-check"
+                icon="solar:check-circle-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+                hidden
+              ></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="skill-groups">
+          <div class="skill-row">
+            <h3 class="skill-label" id="skills-languages">
+              <span class="skill-index mono" aria-hidden="true">01</span
+              >Languages
+            </h3>
+            <ul class="badges" aria-labelledby="skills-languages">
+              <li class="badge">
+                <img
+                  src="assets/icons/r.svg"
+                  width="256"
+                  height="193"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>R</span>
+              </li>
+              <li class="badge">
+                <iconify-icon
+                  icon="solar:database-linear"
+                  width="12"
+                  height="12"
+                  aria-hidden="true"
+                ></iconify-icon
+                ><span>SQL</span>
+              </li>
+              <li class="badge">
+                <img
+                  src="assets/icons/spss.svg"
+                  width="128"
+                  height="128"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>SPSS</span>
+              </li>
+              <li class="badge">
+                <svg
+                  class="bicon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 256 255"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <defs>
+                    <linearGradient
+                      id="logosPython0"
+                      x1="12.959%"
+                      x2="79.639%"
+                      y1="12.039%"
+                      y2="78.201%"
+                    >
+                      <stop offset="0%" stop-color="#387EB8" />
+                      <stop offset="100%" stop-color="#366994" />
+                    </linearGradient>
+                    <linearGradient
+                      id="logosPython1"
+                      x1="19.128%"
+                      x2="90.742%"
+                      y1="20.579%"
+                      y2="88.429%"
+                    >
+                      <stop offset="0%" stop-color="#FFE052" />
+                      <stop offset="100%" stop-color="#FFC331" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    fill="url(#logosPython0)"
+                    d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072ZM92.802 19.66a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.13Z"
+                  />
+                  <path
+                    fill="url(#logosPython1)"
+                    d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.897 62.518 33.897Zm34.114-19.586a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.131a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13Z"
+                  /></svg
+                ><span>Python</span>
+              </li>
+              <li class="badge">
+                <iconify-icon
+                  icon="solar:code-square-linear"
+                  width="12"
+                  height="12"
+                  aria-hidden="true"
+                ></iconify-icon
+                ><span>Power Query (M)</span>
+              </li>
             </ul>
-            
-            <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-                    <i data-lucide="sun" class="theme-icon"></i>
-                </button>
-                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
-                    <i data-lucide="menu" class="menu-icon"></i>
-                </button>
-            </div>
+          </div>
+          <div class="skill-row">
+            <h3 class="skill-label" id="skills-databases">
+              <span class="skill-index mono" aria-hidden="true">02</span
+              >Databases
+            </h3>
+            <ul class="badges" aria-labelledby="skills-databases">
+              <li class="badge">
+                <img
+                  src="assets/icons/postgresql.svg"
+                  width="256"
+                  height="264"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>PostgreSQL</span>
+              </li>
+              <li class="badge">
+                <img
+                  src="assets/icons/mysql.svg"
+                  width="256"
+                  height="252"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                /><span>MySQL</span>
+              </li>
+              <li class="badge">
+                <svg
+                  class="bicon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  style="color: #47a248"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115c-.28-.394-.53-.954-.735-1.44c-.036.495-.055.685-.523 1.184c-.723.566-4.438 3.682-4.74 10.02c-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0 1 11.91 24h.481a28.48 28.48 0 0 1 .51-3.07c.417-.296.604-.463.85-.693a11.342 11.342 0 0 0 3.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695c-.381-.045-.765-1.76-.765-2.405z"
+                  /></svg
+                ><span>MongoDB</span>
+              </li>
+              <li class="badge">
+                <svg
+                  class="bicon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  style="color: #003b57"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544c.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289c-.143.423-.27.818-.376 1.176c.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464c-.217.804-.304 1.346-.226 1.478c.152.256.296.698.422 1.186c.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967c.09-2.398.642-5.29 1.661-8.304c1.723-4.55 4.113-8.201 6.3-9.945c-1.993 1.8-4.692 7.63-5.5 9.788c-.904 2.416-1.545 4.684-1.931 6.857c.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629c-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057c-.116-.197-.098-.31-.097-.432c0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791c.066-.069.133-.128.198-.194Z"
+                  /></svg
+                ><span>SQLite</span>
+              </li>
+            </ul>
+          </div>
+          <div class="skill-row">
+            <h3 class="skill-label" id="skills-visualization">
+              <span class="skill-index mono" aria-hidden="true">03</span
+              >Visualization
+            </h3>
+            <ul class="badges" aria-labelledby="skills-visualization">
+              <li class="badge">
+                <svg
+                  class="bicon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  style="color: #217346"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M23 1.5q.41 0 .7.3q.3.29.3.7v19q0 .41-.3.7q-.29.3-.7.3H7q-.41 0-.7-.3q-.3-.29-.3-.7V18H1q-.41 0-.7-.3q-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7q.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87l2.34-3.8H7.46l-1.3 2.4l-.05.08l-.04.09l-.64-1.28l-.66-1.29H2.59l2.27 3.82l-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"
+                  /></svg
+                ><span>MS Excel Dashboard</span>
+              </li>
+              <li class="badge">
+                <svg
+                  class="bicon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  style="color: #f2c811"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"
+                  /></svg
+                ><span>Power BI</span>
+              </li>
+            </ul>
+          </div>
         </div>
-    </nav>
+      </section>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <!-- Hero Section -->
-        <section id="home" class="section hero-section">
-            <div class="container">
-                <div class="hero-content">
-                    <div class="hero-text">
-                        <div class="hero-greeting">
-                            <span class="greeting-text">Hello, I'm</span>
-                        </div>
-                        <h1 class="hero-title">
-                            <span class="title-line">Adewoye Ayomide</span>
-                            <span class="title-line">Matthew</span>
-                        </h1>
-                        <h2 class="hero-subtitle">Data Analyst</h2>
-                        <p class="hero-description">
-                            Transforming raw data into actionable insights through statistical analysis, 
-                            data visualization, and business intelligence solutions.
-                        </p>
-                        <div class="hero-actions">
-                            <button class="btn btn-primary" onclick="downloadResume()">
-                                <i data-lucide="download"></i>
-                                Download Resume
-                            </button>
-                            <button class="btn btn-secondary" onclick="scrollToSection('projects')">
-                                <i data-lucide="eye"></i>
-                                View Projects
-                            </button>
-                        </div>
-                    </div>
-                    <div class="hero-image">
-                        <div class="image-container">
-                            <div class="profile-image">
-                              <img src="./img/triple.jpg" load="lazy" alt="Adewoye Ayomide Matthew image" class="image-placeholder">
-               </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="section about-section">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">About Me</h2>
-                    <p class="section-subtitle">Passionate about uncovering insights from complex datasets</p>
-                </div>
-                
-                <div class="about-content">
-                    <div class="about-text">
-                        <div class="about-card">
-                            <p class="about-description">
-                                I'm a dedicated Data Analyst with expertise in statistical analysis, 
-                                data visualization, and business intelligence. With a strong foundation 
-                                in mathematics and programming, I specialize in transforming complex 
-                                datasets into clear, actionable insights that drive business decisions.
-                            </p>
-                            <p class="about-description">
-                                My experience spans across various industries, where I've helped 
-                                organizations optimize their operations, identify growth opportunities, 
-                                and make data-driven strategic decisions through comprehensive analysis 
-                                and compelling visualizations.
-                            </p>
-                        </div>
-                        
-                        <div class="expertise-grid">
-                            <div class="expertise-item">
-                                <div class="expertise-icon">
-                                    <i data-lucide="bar-chart-3"></i>
-                                </div>
-                                <h3 class="expertise-title">Statistical Analysis</h3>
-                                <p class="expertise-description">Advanced statistical modeling and hypothesis testing</p>
-                            </div>
-                            
-                            <div class="expertise-item">
-                                <div class="expertise-icon">
-                                    <i data-lucide="pie-chart"></i>
-                                </div>
-                                <h3 class="expertise-title">Data Visualization</h3>
-                                <p class="expertise-description">Creating compelling dashboards and interactive reports</p>
-                            </div>
-                            
-                            <div class="expertise-item">
-                                <div class="expertise-icon">
-                                    <i data-lucide="database"></i>
-                                </div>
-                                <h3 class="expertise-title">Database Management</h3>
-                                <p class="expertise-description">Efficient data extraction and manipulation</p>
-                            </div>
-                            
-                            <div class="expertise-item">
-                                <div class="expertise-icon">
-                                    <i data-lucide="trending-up"></i>
-                                </div>
-                                <h3 class="expertise-title">Business Intelligence</h3>
-                                <p class="expertise-description">Strategic insights for data-driven decisions</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section projects-section">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Featured Projects</h2>
-                    <p class="section-subtitle">Showcasing impactful data analysis and visualization work</p>
-                </div>
-                
-                <div class="projects-grid">
-                    <article class="project-card">
-                        <div class="project-image">
-                      <img src="./img/project-one.jpg" load="lazy" alt="Sample sales dataset project image" class="image-placeholder">
-                        </div>
-                        <div class="project-content">
-                            <h3 class="project-title">Sample sales dataset project</h3>
-                            <div class="project-tools">
-                                <span class="tool-tag">MS Excel</span>
-            </div>
-                            <p class="project-description">I  and my partner analyzed monthly sales data to identify trends and seasonality, using Microsoft Excel. You created scatter plots with trendlines and pivot tables to summarize data, aiming to inform business decisions like inventory management. Excel's ease of use suited this learning exercise, but it may struggle with large datasets or advanced analytics compared to tools like Python. the project revealed sales patterns, offering practical experience.
-                                 </p>
-                            <div class="project-links">
-                                <a href="https://x.com/triplea1610/status/1918780417714372924?s=46" class="project-link">
-                                    <i data-lucide="twitter"></i>
-                                    X
-                                </a>
-                                <a href="https://www.linkedin.com/posts/ayomide-adewoye-03b736323_30daysofdatawithannie-30daystdidatachallengwithannie-activity-7324549106666790912-GOb4?utm_source=share&utm_medium=member_ios&rcm=ACoAAFHM368BdeVuK81PwosobH7kht-l1PafPdc" class="project-link">
-                                    <i data-lucide="linkedin"></i>
-                                    LinkedIn
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <article class="project-card">
-                        <div class="project-image">
-                            <img src="./img/project-two.jpg" load="lazy" alt="Fashion retail dataset image" class="image-placeholder">
-                        </div>
-                        <div class="project-content">
-                            <h3 class="project-title">Fashion retail dataset</h3>
-                            <div class="project-tools">
-                                <span class="tool-tag">MS Excel</span>
-               </div>
-                            <p class="project-description">
-                    Project: Exploratory Data Analysis of Fashion Inventory Data
-<br>
-<br>
-
-Objective: Analyze fashion inventory data to identify trends and patterns, supporting inventory optimization and demand forecasting.
-<br>
-<br>
-
-Dataset: Likely includes product name, price, availability, color, brand, ratings.
-<br>
-<br>
-Methods: 
-<br>
-- Descriptive statistics
-<br>
-- Visualizations (histograms, box plots)
-<br>
-- Missing value and outlier analysis
-- Segmentation by product type or season
-<br>
-<br>
-Findings: Expected to reveal sales trends, seasonal patterns, price-sales correlations.        </p>
-                            <div class="project-links">
-                                <a href="https://x.com/triplea1610/status/1922969772938948704?s=46" class="project-link">
-                                    <i data-lucide="twitter"></i>
-                                    X
-                                </a>
-                                <a href="https://www.linkedin.com/posts/ayomide-adewoye-03b736323_30daysofdatawithannie-30daysofdatawithannie-activity-7329612762261635072-EJRJ?utm_source=share&utm_medium=member_ios&rcm=ACoAAFHM368BdeVuK81PwosobH7kht-l1PafPdc" class="project-link">
-                                    <i data-lucide="linkedin"></i>
-                                    LinkedIn
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <article class="project-card">
-                        <div class="project-image">
-                            <img src="./img/project-three.jpg" alt="Introvert vs extrovert behavior dataset image" load="lazy" class="image-placeholder">
-                     
-                        </div>
-                        <div class="project-content">
-                            <h3 class="project-title">Introvert vs extrovert behavior dataset</h3>
-                            <div class="project-tools">
-                                <span class="tool-tag">MySQL</span>
-               </div>
-                            <p class="project-description">Data Cleaning of a Kaggle Dataset Using MySQL," involves cleaning a "dirty" Kaggle dataset to ensure accuracy for analysis. Using MySQL, you create a new table to mirror the original, addressing issues like missing values and duplicates. Steps include data assessment, cleaning operations, and validation, with documentation shared on X. The goal is a reliable dataset and improved SQL skills. Data cleaning is vital but debated for its time cost and risk of bias.
-                                           </p>
-                            <div class="project-links">
-                                <a href="https://x.com/triplea1610/status/1934607670897516908?s=46" class="project-link">
-                                    <i data-lucide="twitter"></i>
-                                    X
-                                </a>
-                 </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="section skills-section">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Skills & Technologies</h2>
-                    <p class="section-subtitle">Tools and technologies I work with</p>
-                </div>
-                
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3 class="category-title">
-                            <i data-lucide="code"></i>
-                            Programming Languages
-                        </h3>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <span class="skill-name">R</span>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="85"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">SQL</span>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="95"></div>
-                                </div>
-                            </div>
-                                <div class="skill-item">
-                                <span class="skill-name">SPSS</span>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="70"></div>
-                                </div>
-                            </div>
-                      
-                        </div>
-                    </div>
-                    
-                    
-                    <div class="skill-category">
-                        <h3 class="category-title">
-                            <i data-lucide="database"></i>
-                            Databases
-                        </h3>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <span class="skill-name">PostgreSQL</span>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="90"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">MySQL</span>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="85"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">MongoDB</span>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="75"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <span class="skill-name">SQLite</span>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="80"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3 class="category-title">
-                            <i data-lucide="bar-chart"></i>
-                            Visualization
-                        </h3>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <span class="skill-name">MS Excel Dashboard</span>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="95"></div>
-                                </div>
+      <section
+        class="section"
+        id="resume"
+        data-enter
+        aria-labelledby="resume-title"
+      >
+        <div class="section-head group/resume">
+          <div class="section-title-group">
+            <h2 class="serif-title" id="resume-title">resume.</h2>
+            <button
+              class="section-linkbtn"
+              type="button"
+              data-copy-section="resume"
+              aria-label="Copy link to the resume section"
+            >
+              <iconify-icon
+                class="link-ic-link"
+                icon="solar:link-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              ></iconify-icon>
+              <iconify-icon
+                class="link-ic-check"
+                icon="solar:check-circle-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+                hidden
+              ></iconify-icon>
+            </button>
+          </div>
         </div>
-                        
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Resume Section -->
-        <section id="resume" class="section resume-section">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Resume</h2>
-                    <p class="section-subtitle">Download my complete professional profile</p>
-                </div>
-                
-                <div class="resume-content">
-                    <div class="resume-card">
-                        <div class="resume-icon">
-                            <i data-lucide="file-text"></i>
-                        </div>
-                        <div class="resume-info">
-                            <h3 class="resume-title">Professional Resume</h3>
-                            <p class="resume-description">
-                                Complete overview of my experience, education, and achievements 
-                                in data analysis and business intelligence.
-                            </p>
-                            <div class="resume-meta">
-                                <span class="resume-format">PDF Format</span>
-                                <span class="resume-size">&lt;100KB</span>
-                                <span class="resume-updated">Updated June 2025</span>
-                            </div>
-                        </div>
-                        <button class="btn btn-primary resume-download" onclick="downloadResume()">
-                            <i data-lucide="download"></i>
-                            Download Resume
-                        </button>
-                    </div>
-                    
-                </div>
+        <div class="divide-list">
+          <div class="resume-item">
+            <div class="item-row">
+              <h3 class="item-static-title">Professional resume</h3>
+              <div class="item-links">
+                <a
+                  class="link-grow"
+                  href="assets/resume.pdf"
+                  download="Adewoye_Ayomide_Matthew_Resume.pdf"
+                  ><span>Download</span
+                  ><iconify-icon
+                    icon="solar:download-minimalistic-linear"
+                    width="12"
+                    height="12"
+                    aria-hidden="true"
+                  ></iconify-icon
+                ></a>
+                <a
+                  class="link-grow"
+                  href="assets/resume.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  ><span>Open PDF</span
+                  ><iconify-icon
+                    icon="solar:arrow-right-up-linear"
+                    width="12"
+                    height="12"
+                    aria-hidden="true"
+                  ></iconify-icon
+                ></a>
+              </div>
             </div>
-        </section>
+            <p class="item-desc">
+              Complete overview of experience, education, and achievements in
+              data analysis and business intelligence. PDF, under 100 KB.
+              Updated June 2025.
+            </p>
+          </div>
+        </div>
+      </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section contact-section">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Get In Touch</h2>
-                    <p class="section-subtitle">Let's discuss how data can drive your business forward</p>
-                </div>
-                
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <div class="contact-card">
-                            <h3 class="contact-title">Let's Connect</h3>
-                            <p class="contact-description">
-                                I'm always interested in discussing new opportunities, 
-                                data challenges, and potential collaborations.
-                            </p>
-                            
-                            <div class="contact-methods">
-                                <a href="mailto:adewoyeayomide1@gmail.com" class="contact-method">
-                                    <div class="method-icon">
-                                        <i data-lucide="mail"></i>
-                                    </div>
-                                    <div class="method-info">
-                                        <h4 class="method-title">Email</h4>
-                                        <p class="method-detail">adewoyeayomide1@gmail.com</p>
-                                    </div>
-                                </a>
-                                
-                                <a href="https://www.linkedin.com/in/ayomide-adewoye-03b736323" target="_blank" class="contact-method">
-                                    <div class="method-icon">
-                                        <i data-lucide="linkedin"></i>
-                                    </div>
-                                    <div class="method-info">
-                                        <h4 class="method-title">LinkedIn</h4>
-                                        <p class="method-detail">Connect professionally</p>
-                                    </div>
-                                </a>
-                                
-                                <a href="https://wa.me/+2349167053561" target="_blank" class="contact-method">
-                                    <div class="method-icon">
-                                        <i data-lucide="message-circle"></i>
-                                    </div>
-                                    <div class="method-info">
-                                        <h4 class="method-title">WhatsApp</h4>
-                                        <p class="method-detail">Message me privately</p>
-                                    </div>
-                                </a>
-                                
-                                <a href="https://x.com/triplea1610" target="_blank" class="contact-method">
-                                    <div class="method-icon">
-                                        <i data-lucide="twitter"></i>
-                                    </div>
-                                    <div class="method-info">
-                                        <h4 class="method-title">X</h4>
-                                        <p class="method-detail">Follow and catch up with my latest posts</p>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-form-container">
-                        <form class="contact-form" id="contact-form">
-                            <div class="form-group">
-                                <label for="name" class="form-label">Name</label>
-                                <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="subject" class="form-label">Subject</label>
-                                <input type="text" id="subject" name="subject" class="form-input" placeholder="Enter the mail subject" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="message" class="form-label">Message</label>
-                                <textarea id="message" name="message" class="form-textarea" rows="5" placeholder="Enter the message" required></textarea>
-                            </div>
-                            
-                            <button type="submit" class="btn btn-primary form-submit">
-                                <i data-lucide="send"></i>
-                                Send Message
-                            </button>
-                        </form>
-                    </div>
-                </div>
+      <section
+        class="section"
+        id="contact"
+        data-enter
+        aria-labelledby="contact-title"
+      >
+        <div class="section-head group/contact">
+          <div class="section-title-group">
+            <h2 class="serif-title" id="contact-title">contact.</h2>
+            <button
+              class="section-linkbtn"
+              type="button"
+              data-copy-section="contact"
+              aria-label="Copy link to the contact section"
+            >
+              <iconify-icon
+                class="link-ic-link"
+                icon="solar:link-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              ></iconify-icon>
+              <iconify-icon
+                class="link-ic-check"
+                icon="solar:check-circle-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+                hidden
+              ></iconify-icon>
+            </button>
+          </div>
+        </div>
+        <p class="section-sub">
+          You can contact me using the form or via the links below.
+        </p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="visually-hidden" for="name">Name</label>
+              <input
+                class="form-control"
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+                aria-required="true"
+                aria-describedby="err-name"
+              />
+              <p class="field-error" id="err-name"></p>
             </div>
-        </section>
+            <div class="form-group">
+              <label class="visually-hidden" for="email">Email</label>
+              <input
+                class="form-control"
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                inputmode="email"
+                placeholder="you@example.com"
+                required
+                aria-required="true"
+                aria-describedby="err-email"
+              />
+              <p class="field-error" id="err-email"></p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="visually-hidden" for="subject">Subject</label>
+            <input
+              class="form-control"
+              type="text"
+              id="subject"
+              name="subject"
+              placeholder="Subject"
+              required
+              aria-required="true"
+              aria-describedby="err-subject"
+            />
+            <p class="field-error" id="err-subject"></p>
+          </div>
+          <div class="form-group">
+            <label class="visually-hidden" for="message">Message</label>
+            <textarea
+              class="form-control"
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="Enter your message"
+              required
+              aria-required="true"
+              aria-describedby="err-message"
+            ></textarea>
+            <p class="field-error" id="err-message"></p>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-primary" id="form-submit" type="submit">
+              <span class="spinner" aria-hidden="true" hidden></span>
+              <span class="submit-label">Send message</span>
+            </button>
+            <span class="send-hint" aria-hidden="true"
+              >or <kbd>⌘</kbd><kbd>↵</kbd> to send</span
+            >
+          </div>
+        </form>
+      </section>
+
+      <section
+        class="section"
+        id="socials"
+        data-enter
+        aria-labelledby="socials-title"
+      >
+        <div class="section-head group/socials">
+          <div class="section-title-group">
+            <h2 class="serif-title" id="socials-title">socials.</h2>
+            <button
+              class="section-linkbtn"
+              type="button"
+              data-copy-section="socials"
+              aria-label="Copy link to the socials section"
+            >
+              <iconify-icon
+                class="link-ic-link"
+                icon="solar:link-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              ></iconify-icon>
+              <iconify-icon
+                class="link-ic-check"
+                icon="solar:check-circle-linear"
+                width="16"
+                height="16"
+                aria-hidden="true"
+                hidden
+              ></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="socials-grid">
+          <div class="social-item">
+            <span class="social-ic" aria-hidden="true"
+              ><iconify-icon
+                icon="solar:letter-linear"
+                width="20"
+                height="20"
+              ></iconify-icon
+            ></span>
+            <a
+              class="link-grow social-link"
+              href="mailto:adewoyeayomide1@gmail.com"
+              ><span>adewoyeayomide1@gmail.com</span
+              ><iconify-icon
+                icon="solar:arrow-right-up-linear"
+                width="12"
+                height="12"
+                aria-hidden="true"
+              ></iconify-icon
+            ></a>
+          </div>
+          <div class="social-item">
+            <span class="social-ic" aria-hidden="true"
+              ><svg
+                class="bicon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                style="color: #0a66c2"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                /></svg
+            ></span>
+            <a
+              class="link-grow social-link"
+              href="https://www.linkedin.com/in/ayomide-adewoye-03b736323"
+              target="_blank"
+              rel="noopener"
+              ><span>ayomide-adewoye-03b736323</span
+              ><iconify-icon
+                icon="solar:arrow-right-up-linear"
+                width="12"
+                height="12"
+                aria-hidden="true"
+              ></iconify-icon
+            ></a>
+          </div>
+          <div class="social-item">
+            <span class="social-ic" aria-hidden="true"
+              ><svg
+                class="bicon bicon-x"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584l-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+                /></svg
+            ></span>
+            <a
+              class="link-grow social-link"
+              href="https://x.com/AYTECH_"
+              target="_blank"
+              rel="noopener"
+              ><span>@AYTECH_</span
+              ><iconify-icon
+                icon="solar:arrow-right-up-linear"
+                width="12"
+                height="12"
+                aria-hidden="true"
+              ></iconify-icon
+            ></a>
+          </div>
+          <div class="social-item">
+            <span class="social-ic" aria-hidden="true"
+              ><svg
+                class="bicon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                style="color: #25d366"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52c.149-.174.198-.298.298-.497c.099-.198.05-.371-.025-.52c-.075-.149-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074c.149.198 2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413c.248-.694.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"
+                /></svg
+            ></span>
+            <a
+              class="link-grow social-link"
+              href="https://wa.me/+2349167053561"
+              target="_blank"
+              rel="noopener"
+              ><span>+234 916 705 3561</span
+              ><iconify-icon
+                icon="solar:arrow-right-up-linear"
+                width="12"
+                height="12"
+                aria-hidden="true"
+              ></iconify-icon
+            ></a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-text">
-                    <p>&copy; 2025 Adewoye Ayomide Matthew. All rights reserved.</p>
-                </div>
-                <div class="footer-social">
-                    <a href="https://www.linkedin.com/in/ayomide-adewoye-03b736323" target="_blank" class="social-link">
-                        <i data-lucide="linkedin"></i>
-                    </a>
-                    <a href="https://x.com/triplea1610" target="_blank" class="social-link">
-                        <i data-lucide="twitter"></i>
-                    </a>
-                    <a href="https://wa.me/+2349167053561" target="_blank" class="social-link">
-                        <i data-lucide="message-circle"></i>
-                    </a>
-                    <a href="mailto:adewoyeayomide1@gmail.com" class="social-link">
-                        <i data-lucide="mail"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
+    <footer class="site-footer view-container">
+      <div class="footer-in">
+        <p id="last-updated">Last updated · Dec 2026</p>
+        <p>© <span id="year">2026</span> Adewoye Ayomide Matthew</p>
+      </div>
     </footer>
+    <p class="visually-hidden" role="status" id="copy-status"></p>
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
-</body>
+    <dialog
+      class="dialog dialog-project"
+      id="project-dialog"
+      aria-labelledby="project-dialog-title"
+    >
+      <div class="dialog-media">
+        <img
+          id="project-dialog-img"
+          src="data:image/gif;base64,R0lGODlhAQABAAAAADs="
+          alt="Excel dashboard from the Nigeria inflation analysis"
+          width="1200"
+          height="675"
+          loading="lazy"
+          fetchpriority="low"
+        />
+        <span class="dialog-count mono" id="project-dialog-count" hidden
+          >1 / 1</span
+        >
+      </div>
+      <div class="dialog-thumbs" id="project-dialog-thumbs" hidden></div>
+      <div class="dialog-body">
+        <p class="dialog-kicker mono" id="project-dialog-kicker">Project</p>
+        <h3 class="dialog-title" id="project-dialog-title">Project</h3>
+        <div class="dialog-desc" id="project-dialog-desc"></div>
+        <div class="dialog-links">
+          <a
+            class="btn btn-ghost"
+            id="project-dialog-x"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            ><svg
+              class="bicon bicon-x"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584l-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+              /></svg
+            ><span>View on X</span
+            ><iconify-icon
+              icon="solar:arrow-right-up-linear"
+              width="14"
+              height="14"
+              aria-hidden="true"
+            ></iconify-icon
+          ></a>
+          <a
+            class="btn btn-ghost"
+            id="project-dialog-linkedin"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            ><svg
+              class="bicon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              style="color: #0a66c2"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037c-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85c3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065a2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+              /></svg
+            ><span>View on LinkedIn</span
+            ><iconify-icon
+              icon="solar:arrow-right-up-linear"
+              width="14"
+              height="14"
+              aria-hidden="true"
+            ></iconify-icon
+          ></a>
+          <a
+            class="btn btn-ghost"
+            id="project-dialog-github"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            ><svg
+              class="bicon bicon-x"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              /></svg
+            ><span>View on GitHub</span
+            ><iconify-icon
+              icon="solar:arrow-right-up-linear"
+              width="14"
+              height="14"
+              aria-hidden="true"
+            ></iconify-icon
+          ></a>
+        </div>
+      </div>
+      <button
+        class="icon-btn dialog-close"
+        type="button"
+        data-dialog-close
+        aria-label="Close case study"
+      >
+        <iconify-icon
+          icon="solar:close-circle-linear"
+          width="18"
+          height="18"
+          aria-hidden="true"
+        ></iconify-icon>
+      </button>
+    </dialog>
+
+    <dialog
+      class="dialog dialog-alert"
+      id="alert-dialog"
+      aria-labelledby="alert-dialog-title"
+      aria-describedby="alert-dialog-message"
+    >
+      <div class="alert-body">
+        <span class="alert-icon" id="alert-icon-success" aria-hidden="true"
+          ><iconify-icon
+            icon="solar:check-circle-linear"
+            width="32"
+            height="32"
+          ></iconify-icon
+        ></span>
+        <span class="alert-icon" id="alert-icon-error" aria-hidden="true" hidden
+          ><iconify-icon
+            icon="solar:danger-triangle-linear"
+            width="32"
+            height="32"
+          ></iconify-icon
+        ></span>
+        <h3 class="dialog-title" id="alert-dialog-title">Message sent</h3>
+        <p class="alert-message" id="alert-dialog-message"></p>
+        <button class="btn btn-primary" type="button" data-dialog-close>
+          Done
+        </button>
+      </div>
+      <button
+        class="icon-btn dialog-close"
+        type="button"
+        data-dialog-close
+        aria-label="Close dialog"
+      >
+        <iconify-icon
+          icon="solar:close-circle-linear"
+          width="18"
+          height="18"
+          aria-hidden="true"
+        ></iconify-icon>
+      </button>
+    </dialog>
+
+    <script
+      src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"
+      defer
+    ></script>
+    <script src="assets/anime.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
 </html>
