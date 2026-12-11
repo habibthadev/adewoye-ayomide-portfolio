@@ -221,7 +221,7 @@
     var heroTl = window.anime.timeline({ easing: "easeOutExpo" });
     heroTl.add(
       {
-        targets: ".avatar-frame",
+        targets: ".hero-portrait",
         opacity: [0, 1],
         scale: [0.85, 1],
         duration: 500,
@@ -255,6 +255,15 @@
         delay: window.anime.stagger(90),
       },
       350,
+    );
+    heroTl.add(
+      {
+        targets: ".hero-actions",
+        opacity: [0, 1],
+        translateY: [10, 0],
+        duration: 500,
+      },
+      480,
     );
 
     var enterEls = $all(".section[data-enter]:not(.about)");

@@ -31,7 +31,10 @@
       name="twitter:description"
       content="Data analyst turning raw data into decision-ready insight with Power BI, Excel, SQL and Python. Inflation, road safety and financial inclusion projects."
     />
-    <meta name="twitter:image" content="https://adewoye-ayomide.vercel.app/assets/og-image.webp" />
+    <meta
+      name="twitter:image"
+      content="https://adewoye-ayomide.vercel.app/assets/og-image.webp"
+    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -69,7 +72,10 @@
       property="og:description"
       content="Data analyst turning raw data into decision-ready insight with Power BI, Excel, SQL and Python. Inflation, road safety and financial inclusion projects."
     />
-    <meta property="og:image" content="https://adewoye-ayomide.vercel.app/assets/og-image.webp" />
+    <meta
+      property="og:image"
+      content="https://adewoye-ayomide.vercel.app/assets/og-image.webp"
+    />
     <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -202,79 +208,6 @@
                 >contact</a
               >
             </li>
-            <li class="has-menu menu-more">
-              <button
-                class="nav-link menu-trigger"
-                type="button"
-                data-menu-btn
-                aria-haspopup="menu"
-                aria-expanded="false"
-                aria-controls="more-menu"
-              >
-                <span>more</span>
-                <iconify-icon
-                  class="menu-chevron"
-                  icon="solar:alt-arrow-down-linear"
-                  width="14"
-                  height="14"
-                  aria-hidden="true"
-                ></iconify-icon>
-              </button>
-              <div class="menu" id="more-menu" role="menu" hidden>
-                <a
-                  class="menu-item"
-                  role="menuitem"
-                  href="#projects"
-                  data-section="projects"
-                  ><iconify-icon
-                    icon="solar:gallery-linear"
-                    width="16"
-                    height="16"
-                    aria-hidden="true"
-                  ></iconify-icon
-                  ><span>Projects</span></a
-                >
-                <a
-                  class="menu-item"
-                  role="menuitem"
-                  href="#skills"
-                  data-section="skills"
-                  ><iconify-icon
-                    icon="solar:widget-linear"
-                    width="16"
-                    height="16"
-                    aria-hidden="true"
-                  ></iconify-icon
-                  ><span>Skills</span></a
-                >
-                <a
-                  class="menu-item"
-                  role="menuitem"
-                  href="#resume"
-                  data-section="resume"
-                  ><iconify-icon
-                    icon="solar:document-text-linear"
-                    width="16"
-                    height="16"
-                    aria-hidden="true"
-                  ></iconify-icon
-                  ><span>Resume</span></a
-                >
-                <a
-                  class="menu-item"
-                  role="menuitem"
-                  href="#contact"
-                  data-section="contact"
-                  ><iconify-icon
-                    icon="solar:letter-linear"
-                    width="16"
-                    height="16"
-                    aria-hidden="true"
-                  ></iconify-icon
-                  ><span>Contact</span></a
-                >
-              </div>
-            </li>
           </ul>
         </nav>
       </div>
@@ -318,160 +251,184 @@
     </header>
 
     <main class="view-container" id="main">
-      <section class="about" id="home" data-enter aria-labelledby="hero-name">
-        <div class="hero-row">
-          <picture class="avatar-frame">
-            <img
-              class="avatar"
-              src="assets/img/avatar-320.webp"
-              srcset="
-                assets/img/avatar-120.webp 120w,
-                assets/img/avatar-320.webp 320w
-              "
-              sizes="60px"
-              width="60"
-              height="60"
-              alt="Portrait of Adewoye Ayomide Matthew"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div class="hero-text">
+      <section class="hero" id="home" data-enter aria-labelledby="hero-name">
+        <div class="hero-grid">
+          <div class="hero-intro">
             <h1 class="hero-name" id="hero-name">
               <span class="name-part">Adewoye</span>
               <span class="name-part">Ayomide Matthew</span>
             </h1>
             <p class="hero-role shimmer">Data Analyst</p>
           </div>
-        </div>
-        <div class="prose">
-          <p>
-            I'm a data analyst who cares deeply about the craft, turning complex
-            datasets into clear, actionable insight. Most of my work happens in
-            <a class="inline-link" href="#projects"
-              ><svg
-                class="bicon"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                style="color: #f2c811"
-                aria-hidden="true"
-                focusable="false"
+          <figure class="hero-portrait">
+            <img
+              src="assets/img/portrait-large-800.webp"
+              srcset="
+                assets/img/portrait-large-800.webp   800w,
+                assets/img/portrait-large-1200.webp 1200w
+              "
+              sizes="(max-width: 1023px) 240px, 320px"
+              width="800"
+              height="800"
+              alt="Portrait of Adewoye Ayomide Matthew"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </figure>
+          <div class="prose">
+            <p>
+              I'm a data analyst who cares deeply about the craft, turning
+              complex datasets into clear, actionable insight. Most of my work
+              happens in
+              <a class="inline-link" href="#projects"
+                ><svg
+                  class="bicon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  style="color: #f2c811"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"
+                  /></svg
+                ><span>Power BI</span></a
               >
-                <path
-                  fill="currentColor"
-                  d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"
-                /></svg
-              ><span>Power BI</span></a
-            >
-            and
-            <a class="inline-link" href="#skills"
-              ><svg
-                class="bicon"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                style="color: #217346"
-                aria-hidden="true"
-                focusable="false"
+              and
+              <a class="inline-link" href="#skills"
+                ><svg
+                  class="bicon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  style="color: #217346"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M23 1.5q.41 0 .7.3q.3.29.3.7v19q0 .41-.3.7q-.29.3-.7.3H7q-.41 0-.7-.3q-.3-.29-.3-.7V18H1q-.41 0-.7-.3q-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7q.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87l2.34-3.8H7.46l-1.3 2.4l-.05.08l-.04.09l-.64-1.28l-.66-1.29H2.59l2.27 3.82l-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"
+                  /></svg
+                ><span>Excel</span></a
+              >, backed by
+              <span class="inline-tool"
+                ><iconify-icon
+                  icon="solar:database-linear"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                ></iconify-icon
+                >SQL</span
+              >,
+              <span class="inline-tool"
+                ><svg
+                  class="bicon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 256 255"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <defs>
+                    <linearGradient
+                      id="logosPython0"
+                      x1="12.959%"
+                      x2="79.639%"
+                      y1="12.039%"
+                      y2="78.201%"
+                    >
+                      <stop offset="0%" stop-color="#387EB8" />
+                      <stop offset="100%" stop-color="#366994" />
+                    </linearGradient>
+                    <linearGradient
+                      id="logosPython1"
+                      x1="19.128%"
+                      x2="90.742%"
+                      y1="20.579%"
+                      y2="88.429%"
+                    >
+                      <stop offset="0%" stop-color="#FFE052" />
+                      <stop offset="100%" stop-color="#FFC331" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    fill="url(#logosPython0)"
+                    d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072ZM92.802 19.66a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.13Z"
+                  />
+                  <path
+                    fill="url(#logosPython1)"
+                    d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.897 62.518 33.897Zm34.114-19.586a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.131a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13Z"
+                  /></svg
+                >Python</span
               >
-                <path
-                  fill="currentColor"
-                  d="M23 1.5q.41 0 .7.3q.3.29.3.7v19q0 .41-.3.7q-.29.3-.7.3H7q-.41 0-.7-.3q-.3-.29-.3-.7V18H1q-.41 0-.7-.3q-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7q.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87l2.34-3.8H7.46l-1.3 2.4l-.05.08l-.04.09l-.64-1.28l-.66-1.29H2.59l2.27 3.82l-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"
-                /></svg
-              ><span>Excel</span></a
-            >, backed by
-            <span class="inline-tool"
-              ><iconify-icon
-                icon="solar:database-linear"
-                width="16"
-                height="16"
-                aria-hidden="true"
-              ></iconify-icon
-              >SQL</span
-            >,
-            <span class="inline-tool"
-              ><svg
-                class="bicon"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 256 255"
-                aria-hidden="true"
-                focusable="false"
+              and
+              <span class="inline-tool"
+                ><iconify-icon
+                  icon="solar:code-square-linear"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                ></iconify-icon
+                >Power Query (M)</span
+              >, and shaped by statistical analysis and business intelligence.
+            </p>
+            <p>
+              With a strong foundation in statistics and programming, and tools
+              ranging from
+              <span class="inline-tool"
+                ><img
+                  src="assets/icons/r.svg"
+                  width="256"
+                  height="193"
+                  alt=""
+                />R</span
               >
-                <defs>
-                  <linearGradient
-                    id="logosPython0"
-                    x1="12.959%"
-                    x2="79.639%"
-                    y1="12.039%"
-                    y2="78.201%"
-                  >
-                    <stop offset="0%" stop-color="#387EB8" />
-                    <stop offset="100%" stop-color="#366994" />
-                  </linearGradient>
-                  <linearGradient
-                    id="logosPython1"
-                    x1="19.128%"
-                    x2="90.742%"
-                    y1="20.579%"
-                    y2="88.429%"
-                  >
-                    <stop offset="0%" stop-color="#FFE052" />
-                    <stop offset="100%" stop-color="#FFC331" />
-                  </linearGradient>
-                </defs>
-                <path
-                  fill="url(#logosPython0)"
-                  d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072ZM92.802 19.66a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.13Z"
-                />
-                <path
-                  fill="url(#logosPython1)"
-                  d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.897 62.518 33.897Zm34.114-19.586a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.131a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13Z"
-                /></svg
-              >Python</span
+              and
+              <span class="inline-tool"
+                ><img
+                  src="assets/icons/spss.svg"
+                  width="128"
+                  height="128"
+                  alt=""
+                />SPSS</span
+              >
+              to
+              <span class="inline-tool"
+                ><img
+                  src="assets/icons/mysql.svg"
+                  width="256"
+                  height="252"
+                  alt=""
+                />MySQL</span
+              >, I've helped organizations across industries optimize
+              operations, identify growth opportunities, and make data-driven
+              strategic decisions through comprehensive analysis and compelling
+              visualizations.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="assets/resume.pdf"
+              download="Adewoye_Ayomide_Matthew_Resume.pdf"
             >
-            and
-            <span class="inline-tool"
-              ><iconify-icon
-                icon="solar:code-square-linear"
-                width="16"
-                height="16"
+              <iconify-icon
+                icon="solar:download-minimalistic-linear"
+                width="18"
+                height="18"
                 aria-hidden="true"
-              ></iconify-icon
-              >Power Query (M)</span
-            >, and shaped by statistical analysis and business intelligence.
-          </p>
-          <p>
-            With a strong foundation in mathematics and programming, and tools
-            ranging from
-            <span class="inline-tool"
-              ><img
-                src="assets/icons/r.svg"
-                width="256"
-                height="193"
-                alt=""
-              />R</span
-            >
-            and
-            <span class="inline-tool"
-              ><img
-                src="assets/icons/spss.svg"
-                width="128"
-                height="128"
-                alt=""
-              />SPSS</span
-            >
-            to
-            <span class="inline-tool"
-              ><img
-                src="assets/icons/mysql.svg"
-                width="256"
-                height="252"
-                alt=""
-              />MySQL</span
-            >, I've helped organizations across industries optimize operations,
-            identify growth opportunities, and make data-driven strategic
-            decisions through comprehensive analysis and compelling
-            visualizations.
-          </p>
+              ></iconify-icon>
+              <span>Download resume</span>
+            </a>
+            <a class="btn btn-ghost" href="#projects">
+              <iconify-icon
+                icon="solar:eye-linear"
+                width="18"
+                height="18"
+                aria-hidden="true"
+              ></iconify-icon>
+              <span>View projects</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -561,7 +518,17 @@
           id="project-panel"
         >
           <article class="project-item" data-tools="excel">
-            <div class="item-row">
+            <div class="project-media">
+              <img
+                src="assets/img/projects/inflation-in-nigeria/image-one.webp"
+                width="755"
+                height="437"
+                alt="Excel dashboard from the Nigeria inflation analysis"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="project-body">
               <h3>
                 <button
                   class="item-title"
@@ -571,62 +538,112 @@
                   What drives inflation in Nigeria? A 16-year analysis in Excel
                 </button>
               </h3>
-              <div class="item-links">
-                <a
-                  class="link-grow"
-                  href="https://lnkd.in/p/eathvTh4"
-                  target="_blank"
-                  rel="noopener"
-                  ><span>LinkedIn</span
-                  ><iconify-icon
-                    icon="solar:arrow-right-up-linear"
-                    width="12"
-                    height="12"
+              <p class="project-tools">
+                Excel · Correlation · Regression · Dashboard
+              </p>
+              <p class="item-desc">
+                198 months of Nigerian data (2008 to 2024): food prices track
+                inflation (correlation 0.84, R² 0.71) while crude oil barely
+                moves it.
+              </p>
+              <div class="project-foot">
+                <button
+                  class="btn btn-ghost"
+                  type="button"
+                  data-project="inflation"
+                >
+                  Case study
+                  <iconify-icon
+                    icon="solar:arrow-right-linear"
+                    width="14"
+                    height="14"
                     aria-hidden="true"
-                  ></iconify-icon
-                ></a>
+                  ></iconify-icon>
+                </button>
+                <div class="item-links">
+                  <a
+                    class="link-grow"
+                    href="https://lnkd.in/p/eathvTh4"
+                    target="_blank"
+                    rel="noopener"
+                    ><span>LinkedIn</span
+                    ><iconify-icon
+                      icon="solar:arrow-right-up-linear"
+                      width="12"
+                      height="12"
+                      aria-hidden="true"
+                    ></iconify-icon
+                  ></a>
+                </div>
               </div>
             </div>
-            <p class="item-desc">
-              198 months of Nigerian data (2008 to 2024): food prices track
-              inflation (correlation 0.84, R² 0.71) while crude oil barely moves
-              it.
-            </p>
           </article>
 
           <article class="project-item" data-tools="powerbi excel mysql">
-            <div class="item-row">
+            <div class="project-media">
+              <img
+                src="assets/img/projects/road-crashes/image-one.webp"
+                width="985"
+                height="551"
+                alt="Power BI dashboard screenshot: Road Traffic Crashes in Ekiti State"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="project-body">
               <h3>
                 <button class="item-title" type="button" data-project="road">
                   Road Traffic Crashes in Ekiti State: an interactive Power BI
                   dashboard
                 </button>
               </h3>
-              <div class="item-links">
-                <a
-                  class="link-grow"
-                  href="https://lnkd.in/p/egqFtmrn"
-                  target="_blank"
-                  rel="noopener"
-                  ><span>LinkedIn</span
-                  ><iconify-icon
-                    icon="solar:arrow-right-up-linear"
-                    width="12"
-                    height="12"
+              <p class="project-tools">Power BI · Excel · MySQL · R</p>
+              <p class="item-desc">
+                FRSC crash records for Ekiti State rebuilt as an interactive
+                Power BI dashboard, with the dissertation ARIMA forecast read
+                against actuals.
+              </p>
+              <div class="project-foot">
+                <button class="btn btn-ghost" type="button" data-project="road">
+                  Case study
+                  <iconify-icon
+                    icon="solar:arrow-right-linear"
+                    width="14"
+                    height="14"
                     aria-hidden="true"
-                  ></iconify-icon
-                ></a>
+                  ></iconify-icon>
+                </button>
+                <div class="item-links">
+                  <a
+                    class="link-grow"
+                    href="https://lnkd.in/p/egqFtmrn"
+                    target="_blank"
+                    rel="noopener"
+                    ><span>LinkedIn</span
+                    ><iconify-icon
+                      icon="solar:arrow-right-up-linear"
+                      width="12"
+                      height="12"
+                      aria-hidden="true"
+                    ></iconify-icon
+                  ></a>
+                </div>
               </div>
             </div>
-            <p class="item-desc">
-              FRSC crash records for Ekiti State rebuilt as an interactive Power
-              BI dashboard, with the dissertation ARIMA forecast read against
-              actuals.
-            </p>
           </article>
 
           <article class="project-item" data-tools="powerbi">
-            <div class="item-row">
+            <div class="project-media">
+              <img
+                src="assets/img/projects/financial-inclusion/image-one.webp"
+                width="1000"
+                height="552"
+                alt="Power BI dashboard screenshot: Financial Inclusion Dashboard"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="project-body">
               <h3>
                 <button
                   class="item-title"
@@ -637,45 +654,102 @@
                   Services (A2F) 2026 Survey
                 </button>
               </h3>
-              <div class="item-links">
-                <a
-                  class="link-grow"
-                  href="https://github.com/adewoyeayomide1-oss/efina-a2f-2026-dashboard"
-                  target="_blank"
-                  rel="noopener"
-                  ><span>GitHub</span
-                  ><iconify-icon
-                    icon="solar:arrow-right-up-linear"
-                    width="12"
-                    height="12"
+              <p class="project-tools">
+                Power BI · DAX · Power Query · Python · SPSS
+              </p>
+              <p class="item-desc">
+                EFInA's national A2F survey (24,916 adults, weighted to 119
+                million) as a six-page Power BI dashboard on a star-schema
+                model.
+              </p>
+              <div class="project-foot">
+                <button
+                  class="btn btn-ghost"
+                  type="button"
+                  data-project="financial"
+                >
+                  Case study
+                  <iconify-icon
+                    icon="solar:arrow-right-linear"
+                    width="14"
+                    height="14"
                     aria-hidden="true"
-                  ></iconify-icon
-                ></a>
+                  ></iconify-icon>
+                </button>
+                <div class="item-links">
+                  <a
+                    class="link-grow"
+                    href="https://github.com/adewoyeayomide1-oss/efina-a2f-2026-dashboard"
+                    target="_blank"
+                    rel="noopener"
+                    ><span>GitHub</span
+                    ><iconify-icon
+                      icon="solar:arrow-right-up-linear"
+                      width="12"
+                      height="12"
+                      aria-hidden="true"
+                    ></iconify-icon
+                  ></a>
+                </div>
               </div>
             </div>
-            <p class="item-desc">
-              EFInA's national A2F survey (24,916 adults, weighted to 119
-              million) as a six-page Power BI dashboard on a star-schema model.
-            </p>
           </article>
 
           <article class="project-item" data-tools="excel">
-            <div class="item-row">
+            <div class="project-media">
+              <img
+                src="assets/img/projects/sales-performance/image-one.webp"
+                width="1158"
+                height="444"
+                alt="Excel sales dashboard with forecast"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="project-body">
               <h3>
                 <button class="item-title" type="button" data-project="sales">
                   Sales performance dashboard with forecast: Excel
                 </button>
               </h3>
+              <p class="project-tools">
+                Excel · PivotTables · Slicers · Forecasting
+              </p>
+              <p class="item-desc">
+                Three years of orders in an interactive Excel dashboard: $10.0M
+                in sales, sharp November peaks, and a forecast with confidence
+                bounds.
+              </p>
+              <div class="project-foot">
+                <button
+                  class="btn btn-ghost"
+                  type="button"
+                  data-project="sales"
+                >
+                  Case study
+                  <iconify-icon
+                    icon="solar:arrow-right-linear"
+                    width="14"
+                    height="14"
+                    aria-hidden="true"
+                  ></iconify-icon>
+                </button>
+              </div>
             </div>
-            <p class="item-desc">
-              Three years of orders in an interactive Excel dashboard: $10.0M in
-              sales, sharp November peaks, and a forecast with confidence
-              bounds.
-            </p>
           </article>
 
           <article class="project-item" data-tools="mysql">
-            <div class="item-row">
+            <div class="project-media">
+              <img
+                src="assets/img/project-three-1200.webp"
+                width="1200"
+                height="675"
+                alt="Screenshot from the introvert vs extrovert behavior dataset project"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="project-body">
               <h3>
                 <button
                   class="item-title"
@@ -685,27 +759,43 @@
                   Introvert vs extrovert behavior dataset
                 </button>
               </h3>
-              <div class="item-links">
-                <a
-                  class="link-grow"
-                  href="https://x.com/AYTECH_/status/1934607670897516908?s=46"
-                  target="_blank"
-                  rel="noopener"
-                  ><span>X</span
-                  ><iconify-icon
-                    icon="solar:arrow-right-up-linear"
-                    width="12"
-                    height="12"
+              <p class="project-tools">MySQL · Data cleaning</p>
+              <p class="item-desc">
+                Cleaning a Kaggle dataset in MySQL: assessment, cleaning, and
+                validation of a mirrored table to produce a reliable dataset
+                ready for analysis.
+              </p>
+              <div class="project-foot">
+                <button
+                  class="btn btn-ghost"
+                  type="button"
+                  data-project="behavior"
+                >
+                  Case study
+                  <iconify-icon
+                    icon="solar:arrow-right-linear"
+                    width="14"
+                    height="14"
                     aria-hidden="true"
-                  ></iconify-icon
-                ></a>
+                  ></iconify-icon>
+                </button>
+                <div class="item-links">
+                  <a
+                    class="link-grow"
+                    href="https://x.com/AYTECH_/status/1934607670897516908?s=46"
+                    target="_blank"
+                    rel="noopener"
+                    ><span>X</span
+                    ><iconify-icon
+                      icon="solar:arrow-right-up-linear"
+                      width="12"
+                      height="12"
+                      aria-hidden="true"
+                    ></iconify-icon
+                  ></a>
+                </div>
               </div>
             </div>
-            <p class="item-desc">
-              Cleaning a Kaggle dataset in MySQL: assessment, cleaning, and
-              validation of a mirrored table to produce a reliable dataset ready
-              for analysis.
-            </p>
           </article>
         </div>
       </section>
@@ -1002,6 +1092,13 @@
               Updated June 2025.
             </p>
           </div>
+          <div class="resume-item">
+            <div class="item-row">
+              <h3 class="item-static-title">BSc Mathematics (Statistics)</h3>
+              <p class="item-period">Oct 2022 · Jul 2026</p>
+            </div>
+            <p class="item-desc">Federal University Oye-Ekiti (FUOYE).</p>
+          </div>
         </div>
       </section>
 
@@ -1249,6 +1346,34 @@
               target="_blank"
               rel="noopener"
               ><span>+234 916 705 3561</span
+              ><iconify-icon
+                icon="solar:arrow-right-up-linear"
+                width="12"
+                height="12"
+                aria-hidden="true"
+              ></iconify-icon
+            ></a>
+          </div>
+          <div class="social-item">
+            <span class="social-ic" aria-hidden="true"
+              ><svg
+                class="bicon bicon-x"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                /></svg
+            ></span>
+            <a
+              class="link-grow social-link"
+              href="https://github.com/adewoyeayomide1-oss"
+              target="_blank"
+              rel="noopener"
+              ><span>@adewoyeayomide1-oss</span
               ><iconify-icon
                 icon="solar:arrow-right-up-linear"
                 width="12"
