@@ -410,7 +410,7 @@
       ],
       x: null,
       linkedin: "https://lnkd.in/p/egqFtmrn",
-      github: null,
+      github: "https://github.com/adewoyeayomide1-oss/ekiti-road-traffic-crashes-2018-2025",
       body: [
         "<strong>Background:</strong> My final year dissertation analyzed 95 months of Federal Road Safety Corps (FRSC) crash records from Ekiti State, using Excel, MySQL and R. I built an ARIMA(0,1,1) model to forecast crash numbers. The output was a written report, which is hard for most people to explore. I wanted to see what the same data would look like if someone could click through it.",
         "<strong>What I built:</strong> I rebuilt the analysis as an interactive Power BI dashboard. It has KPI cards for total crashes, deaths, injuries and average monthly crashes, with Year and Season slicers that filter every view at once. A year-by-month matrix shows patterns across the whole period, and a severity mix chart and a rainy vs dry season comparison sit alongside the trend. I also brought the 12-month ARIMA forecast from my dissertation into the dashboard, next to the historical trend, so the model's projections can be read against what actually happened.",
@@ -418,6 +418,43 @@
         "Rainy months averaged slightly more crashes than dry months (7.56 vs 7.32 per month), but dry months were a little deadlier per crash.",
         "January 2019 recorded 15 deaths from only 5 crashes. A single month like that can distort an average, so I checked results with and without it before drawing conclusions.",
         "<strong>What I learned:</strong> Being able to filter live changed how I read the data. December 2019 had 15 crashes, roughly double that year's monthly average of 7.4, but only 4 deaths. High crash volume and high severity don't always go together, and an average can hide that if you're not careful, since one extreme month can tell a very different story from the typical one.",
+      ],
+    },
+    targeting: {
+      title: "Customer Targeting Analysis: KPMG Sprocket Central Virtual Experience",
+      tool: "POWER BI · PYTHON · SQL · PERSONAL CASE STUDY, DECEMBER 2026",
+      alt: "Power BI dashboard screenshot: Customer Targeting Analysis",
+      images: [
+        {
+          src: "assets/img/projects/customer-targeting/image-one.webp",
+          thumb: "assets/img/projects/customer-targeting/image-one-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/customer-targeting/image-two.webp",
+          thumb: "assets/img/projects/customer-targeting/image-two-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/customer-targeting/image-three.webp",
+          thumb: "assets/img/projects/customer-targeting/image-three-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/customer-targeting/image-four.webp",
+          thumb: "assets/img/projects/customer-targeting/image-four-thumb.webp",
+        },
+        {
+          src: "assets/img/projects/customer-targeting/image-five.webp",
+          thumb: "assets/img/projects/customer-targeting/image-five-thumb.webp",
+        },
+      ],
+      x: null,
+      linkedin: null,
+      github: "https://github.com/adewoyeayomide1-oss/sprocket-central-analysis",
+      body: [
+        "<strong>The problem:</strong> Sprocket Central sells bikes and cycling accessories. Its marketing team had 1,000 potential customers and needed to know whom to contact first. The data comes from KPMG's virtual experience, so it is practice data, not client work.",
+        "<strong>What I did:</strong> The raw file needed real cleaning. The new-customer scores were built on random numbers, so I removed them. A 3,698-row column held junk text and code, and the product ID did not identify products (1,378 orders had ID 0). I fixed misspelt genders, two spellings of each state and an impossible birth date, and logged every change. I modelled the clean data as a star schema with my own product key, then rebuilt the main numbers in SQL on DuckDB. Python, SQL and Power BI all agree: 19,821 approved orders and $10.8M profit.",
+        "<strong>What I found:</strong> Products drive profit more than customers do. Standard bikes are 72% of orders and 74% of profit. Touring bikes are 6% of orders but 12% of profit. Demand is flat across the year.",
+        "<strong>A deeper question:</strong> Customers scored Top on RFM (recency, frequency and spend) averaged $5,009 in profit against $1,433 for Low, but that is only because the score includes profit. So I scored customers on January to September data and checked who bought again in October to December. Top customers returned 75% of the time and Low customers 79%. Age, wealth, industry, car ownership and state did not separate customer value either. I shortlisted 960 eligible new customers (23 under 18 and 17 with no birth date were removed) and recommended testing the ranking on a small campaign before spending on it.",
+        "<strong>What I learned:</strong> The most useful result was a negative one. A score can look convincing on past data and still tell you nothing about the future, and the only way to know was to test it. Saying what did not work mattered more than any chart. With one year of data, and results this flat, I would also check a second dataset before trusting the pattern.",
       ],
     },
     financial: {
